@@ -24,7 +24,13 @@
 
 ## 內容（主要問題處理完再討論）
 
-- [ ] 33 篇筆記有 31 篇只有「待補」：決定要藏起來還是補完，以及要放哪些內容。
+- [ ] 待寫的筆記題目（原本只有「待補」的 31 篇已移除，要寫時照 `docs/content-guide.md` 的格式加回來）：
+  - Cheatsheet：Pandas & Numpy、MSSQL 速查、PostgreSQL 速查、Elasticsearch 速查、Docker / docker-compose、gcloud / gsutil、Redis 指令、Git 速查
+  - Crawling：爬蟲系統架構：排程 → 抓取 → 資料流、Python 爬蟲工具選擇：requests / httpx / curl-cffi、Scrapy 實戰心得、Playwright 反偵測技巧、JS F12 inline 爬蟲技巧、逆向解密、RabbitMQ 在爬蟲流程的角色
+  - Backend & System Design：FastAPI 基礎與心得、RabbitMQ：交換器 / queue / ack 策略、Redis：cache / rate limit / 分散式鎖、Postgres vs Elasticsearch：什麼用什麼、Docker compose 多服務組合
+  - Frontend：React HOOK 整理、Next.js App Router 心得、Chrome Extension 開發筆記
+  - DevOps & Cloud：Docker / docker-compose 從零到部署、GCP Cloud Run 實戰、GCS 檔案管理模式、Gemini / Vertex AI API 整合
+  - Workflow：Spec-driven dev with Claude：完整流程、Code review prompt 模板、跟 AI 協作的反模式、Plan / spec 文件的長期維護
 - [ ] Projects 的描述太薄，強項（爬蟲系統、spec 驅動流程）沒有對應作品。
 - [ ] Tools 只有 2 個。
 - [ ] Photos 只有 1 本相簿 6 張。
@@ -34,7 +40,7 @@
 ## SEO 與架構
 
 - [ ] HashRouter 加上全站共用同一個 `<title>`，筆記不會被搜尋引擎個別收錄；也無法用網址直接連到筆記的某個小標。
-- [ ] 筆記清單要維護 `data/notes.ts` 和 `.md` 兩處，漏了就是空白頁。
+- [ ] 筆記清單仍要維護 `data/notes.ts` 和 `.md` 兩處（漏掉會被 `notes.test.ts` 擋下，但還是兩處）。
 - [ ] 相片寬高要手寫在 `data/photos.ts`。
 
 ## 視覺與 UX
