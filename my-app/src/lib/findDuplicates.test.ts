@@ -42,10 +42,20 @@ describe('splitDuplicates', () => {
   it('不同型別但字面相近的值不算重複', () => {
     expect(splitDuplicates([1, '1']).repeated).toEqual([]);
   });
-  it('指定 key 時遇到 null、非物件、缺 key 的項目不丟錯，視為同一組', () => {
-    const result = splitDuplicates([null, 5, { x: 1 }, { id: 1 }], 'id');
-    expect(result.unique).toEqual([null, { id: 1 }]);
-    expect(result.repeated).toEqual([5, { x: 1 }]);
+  it('指定 key 時，沒有該 key 的項目（含 null、非物件）不參與比對，歸到 unique', () => {
+    const items = [null, 5, { x: 1 }, { id: 1 }, { id: 1 }];
+    expect(splitDuplicates(items, 'id')).toEqual({
+      repeated: [{ id: 1 }],
+      unique: [null, 5, { x: 1 }, { id: 1 }],
+    });
+  });
+  it('指定的 key 沒有任何項目擁有時丟錯，避免打錯 key 得到誤導結果', () => {
+    expect(() => splitDuplicates([{ id: 1 }, { id: 2 }], 'idd')).toThrow(
+      '沒有任何項目有「idd」這個 key',
+    );
+  });
+  it('原型上的屬性不算項目的 key', () => {
+    expect(() => splitDuplicates([{ id: 1 }], 'toString')).toThrow();
   });
   it('key 為空字串等同不指定', () => {
     expect(splitDuplicates([1, 1], '')).toEqual({ repeated: [1], unique: [1] });
