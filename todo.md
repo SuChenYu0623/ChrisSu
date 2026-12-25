@@ -9,11 +9,14 @@
 - [ ] `NotesPage` chunk 332 kB（gzip 105 kB），主要是 react-markdown 與 shiki core；進筆記頁才會載入。
 - [ ] shiki 的 11 種語言在第一次顯示 code block 時全部載入，可改成用到才載入。
 - [ ] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration），修正版只在 v7。本站沒有 SSR、沒有由使用者輸入決定的導向，實際風險低；升 v7 是大版本變更，需另外評估。
-- [ ] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle。
+- [ ] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle；可用 `npm audit fix` 修（會連帶更新 lockfile 內其他套件）。
 - [ ] `og:image` 是相對路徑，社群分享預覽抓不到圖。改絕對網址需要決定正式站網址放哪裡。
 - [ ] Actions 用 tag 而非 commit SHA 固定版本。
 - [ ] 評估改用 GitHub 官方 Pages 部署（`actions/deploy-pages`），不需要 `gh-pages` 分支與 `contents: write`。
 - [ ] `deploy` job 重新 build 一次，沒有沿用 `check` job 的產出。
+- [ ] `ci.yml` 沒有 `concurrency`：連續兩次 push master 時，較早的部署可能晚完成而蓋掉較新的內容。
+- [ ] chunk 載入失敗時只會自動重新載入一次；持續失敗（離線、檔案真的壞掉）仍是整頁空白，沒有錯誤邊界。
+- [ ] react-router 6.30 在開發模式會印兩則 v7 future flag 警告（production 不會）。
 - [ ] 沒有自訂網域。
 - [ ] `ToolsPage.module.css` 的 `.col2` / `.col6` / `.col4` 是舊命名。
 - [ ] `public/home_icon.jpg` 同時當 favicon、apple-touch-icon 與 manifest 圖示，沒有各尺寸的版本。
