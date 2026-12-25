@@ -1,40 +1,36 @@
-import { useRef, type ChangeEvent } from 'react';
-import copyImg from '../images/copy.png';
-import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
+import type { ChangeEvent } from 'react';
+import { CopyButton } from './CopyButton';
 import styles from './TextArea.module.css';
 
 type TextAreaProps = {
+  label: string;
   name: string;
-  value: unknown;
-  disabled?: boolean;
+  value: string;
+  placeholder?: string;
+  readOnly?: boolean;
   onChange?: (e: ChangeEvent<HTMLTextAreaElement>) => void;
 };
 
-export function TextArea({ name, value, disabled, onChange }: TextAreaProps) {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const copy = useCopyToClipboard();
-  const text = disabled
-    ? JSON.stringify(value)
-    : typeof value === 'string'
-      ? value
-      : String(value ?? '');
+export function TextArea({ label, name, value, placeholder, readOnly, onChange }: TextAreaProps) {
+  const id = `textarea-${name}`;
 
   return (
     <div className={styles.textArea}>
-      <div className={styles.option}>
-        <span className={styles.title}>{name}</span>
-        <button type="button" className={styles.copyBtn} onClick={() => copy(text)}>
-          <span>copy</span>
-          <img src={copyImg} alt="複製" />
-        </button>
+      <div className={styles.header}>
+        <label className={styles.label} htmlFor={id}>
+          {label}
+        </label>
+        <CopyButton text={value} />
       </div>
       <textarea
+        id={id}
         className={styles.input}
         name={name}
-        value={text}
+        value={value}
+        placeholder={placeholder}
         onChange={onChange}
-        ref={ref}
-        disabled={disabled}
+        readOnly={readOnly}
+        spellCheck={false}
       />
     </div>
   );
