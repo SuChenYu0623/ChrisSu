@@ -12,9 +12,17 @@ export function Hero() {
         <p className={styles.heroTagline}>{profile.tagline}</p>
         <p className={styles.heroDescription}>{profile.description}</p>
         <div className={styles.heroCtas}>
-          <a href="#projects" className={styles.btnPrimary}>
+          <button
+            type="button"
+            className={styles.btnPrimary}
+            onClick={() =>
+              document
+                .getElementById('projects')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            }
+          >
             View Projects →
-          </a>
+          </button>
           <a
             href={profile.githubUrl}
             target="_blank"
