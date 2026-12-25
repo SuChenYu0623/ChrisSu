@@ -7,6 +7,11 @@ export const noteCategories: NoteCategory[] = [
     notes: [
       { slug: 'ai-applications', title: 'AI 應用' },
       { slug: 'data-engineering', title: '數據工程' },
+      {
+        slug: 'data-acquisition',
+        title: '資料擷取與高防護網站',
+        sidebarLabel: '資料擷取',
+      },
     ],
   },
   {
