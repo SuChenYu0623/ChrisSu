@@ -31,7 +31,7 @@ export function CodeBlock({ lang, code }: Props) {
 
   return (
     <div className={styles.wrapper}>
-      <span className={styles.langLabel}>{lang}</span>
+      {lang !== 'text' && <span className={styles.langLabel}>{lang}</span>}
       <div className={styles.copyButtonSlot}>
         <CopyButton text={code} />
       </div>
