@@ -9,7 +9,7 @@
 - React Router 6（HashRouter — 規避 GitHub Pages SPA 重整 404）
 - ESLint 9（flat config）+ Prettier 3
 - Vitest（`src/lib/` 的單元測試）
-- GitHub Actions：CI（lint + typecheck + test + build）+ 自動部署到 `gh-pages` 分支
+- GitHub Actions：lint + typecheck + test + build，通過後自動部署到 `gh-pages` 分支
 
 ## 開發
 
@@ -32,16 +32,15 @@ npm run dev
 | `npm run typecheck` | TypeScript 編譯檢查 |
 | `npm run test` | 單元測試（vitest） |
 | `npm run format` | Prettier 格式化 |
-| `npm run deploy` | 手動部署到 gh-pages（CI 已自動處理） |
 
 ## 專案結構
 
 ```
 src/
   main.tsx                 # Vite 入口
-  App.tsx                  # HashRouter + routes
+  App.tsx                  # HashRouter + routes（四個頁面延遲載入）
   vite-env.d.ts
-  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton / DefaultImage）
+  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton）
   data/                    # 集中所有硬編碼資料（profile / notes / tools / photos / nav）
   hooks/                   # 共用 hook（useTheme）
   lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / shiki）
@@ -51,7 +50,7 @@ src/
     IntroductionPage/      # 拆 5 個子元件
     NotesPage/             # Sidebar + Note（用 useParams + Vite ?raw markdown import）
     ToolsPage/             # cookie-diff / duplication-check 兩個工具
-    PhotoPage/             # PhotoAlbum / PhotoDetail / PhotoActionBar
+    PhotoPage/             # PhotoLanding / AlbumDetail / MasonryGrid / Lightbox
 ```
 
 ## 內容更新
@@ -64,11 +63,6 @@ src/
 
 ## 部署
 
-直接 push 到 `master` 即會由 `.github/workflows/deploy.yml` 自動部署。如需手動部署：
-
-```bash
-npm run build
-npm run deploy
-```
+push 到 `master` 後，`.github/workflows/ci.yml` 會先跑 lint、typecheck、test、build，全部通過才把 `dist/` 部署到 `gh-pages` 分支。PR 只跑檢查、不部署。
 
 > 需先確認 GitHub repo Settings → Pages 的 Source 為 `gh-pages` 分支、Actions → General → Workflow permissions 為 `Read and write`。

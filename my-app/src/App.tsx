@@ -1,24 +1,28 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { NavigationBar } from './components/NavigationBar';
 import { navItems } from './data/nav';
-import IntroductionPage from './pages/IntroductionPage';
-import NotesPage from './pages/NotesPage';
-import ToolsPage from './pages/ToolsPage';
-import PhotoPage from './pages/PhotoPage';
+
+const IntroductionPage = lazy(() => import('./pages/IntroductionPage'));
+const NotesPage = lazy(() => import('./pages/NotesPage'));
+const ToolsPage = lazy(() => import('./pages/ToolsPage'));
+const PhotoPage = lazy(() => import('./pages/PhotoPage'));
 
 export default function App() {
   return (
     <HashRouter>
       <NavigationBar items={navItems} />
       <div className="App-content">
-        <Routes>
-          <Route path="/" element={<Navigate to="/introduction" replace />} />
-          <Route path="/introduction" element={<IntroductionPage />} />
-          <Route path="/notes/*" element={<NotesPage />} />
-          <Route path="/tools/*" element={<ToolsPage />} />
-          <Route path="/photos/*" element={<PhotoPage />} />
-          <Route path="*" element={<Navigate to="/introduction" replace />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Navigate to="/introduction" replace />} />
+            <Route path="/introduction" element={<IntroductionPage />} />
+            <Route path="/notes/*" element={<NotesPage />} />
+            <Route path="/tools/*" element={<ToolsPage />} />
+            <Route path="/photos/*" element={<PhotoPage />} />
+            <Route path="*" element={<Navigate to="/introduction" replace />} />
+          </Routes>
+        </Suspense>
       </div>
     </HashRouter>
   );
