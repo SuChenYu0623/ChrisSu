@@ -11,6 +11,7 @@
 - [ ] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration），修正版只在 v7。本站沒有 SSR、沒有由使用者輸入決定的導向，實際風險低；升 v7 是大版本變更，需另外評估。
 - [ ] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle；可用 `npm audit fix` 修（會連帶更新 lockfile 內其他套件）。
 - [ ] `og:image` 是相對路徑，社群分享預覽抓不到圖。改絕對網址需要決定正式站網址放哪裡。
+- [ ] `actions/checkout@v4`、`actions/setup-node@v4` 本身以 Node 20 為目標，GitHub 目前強制它們跑在 Node 24 並在每次 run 顯示棄用警告；需要升到支援 Node 24 的新大版本。`peaceiris/actions-gh-pages@v4` 沒出現在警告裡，升級時一併確認。
 - [ ] Actions 用 tag 而非 commit SHA 固定版本。
 - [ ] 評估改用 GitHub 官方 Pages 部署（`actions/deploy-pages`），不需要 `gh-pages` 分支與 `contents: write`。
 - [ ] `deploy` job 重新 build 一次，沒有沿用 `check` job 的產出。
@@ -20,7 +21,6 @@
 - [ ] 沒有自訂網域。
 - [ ] `ToolsPage.module.css` 的 `.col2` / `.col6` / `.col4` 是舊命名。
 - [ ] `public/home_icon.jpg` 同時當 favicon、apple-touch-icon 與 manifest 圖示，沒有各尺寸的版本。
-- [ ] 遠端已合併的分支（`feature/site-redesign`、`feature/bugfix-and-tools-redesign`）尚未刪除。
 
 ## 內容（主要問題處理完再討論）
 
