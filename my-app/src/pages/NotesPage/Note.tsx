@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { isValidElement, useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import GithubSlugger from 'github-slugger';
 import { CodeBlock } from './CodeBlock';
 import { Breadcrumb } from './Breadcrumb';
 import { TableOfContents } from './TableOfContents';
-import { extractHeadings, type Heading } from '../../lib/extractHeadings';
+import { extractHeadings } from '../../lib/extractHeadings';
 import { noteCategories } from '../../data/notes';
 import styles from './NotesPage.module.css';
 
@@ -39,11 +38,10 @@ export function Note() {
     };
   }, [category, slug]);
 
-  const { headings, slugger } = useMemo(() => {
-    const s = new GithubSlugger();
-    const h: Heading[] = extractHeadings(text, s);
-    s.reset();
-    return { headings: h, slugger: s };
+  // 標題 id 以 extractHeadings 為唯一來源，render 時用行號查表，重複 render 結果不變
+  const { headings, idByLine } = useMemo(() => {
+    const h = extractHeadings(text);
+    return { headings: h, idByLine: new Map(h.map((item) => [item.line, item.id])) };
   }, [text]);
 
   if (!meta) {
@@ -62,22 +60,16 @@ export function Note() {
           remarkPlugins={[remarkGfm]}
           components={{
             h1: ({ children }) => <h1 className={styles.h1}>{children}</h1>,
-            h2: ({ children }) => {
-              const id = slugger.slug(String(children));
-              return (
-                <h2 id={id} className={styles.h2}>
-                  {children}
-                </h2>
-              );
-            },
-            h3: ({ children }) => {
-              const id = slugger.slug(String(children));
-              return (
-                <h3 id={id} className={styles.h3}>
-                  {children}
-                </h3>
-              );
-            },
+            h2: ({ node, children }) => (
+              <h2 id={idByLine.get(node?.position?.start.line ?? 0)} className={styles.h2}>
+                {children}
+              </h2>
+            ),
+            h3: ({ node, children }) => (
+              <h3 id={idByLine.get(node?.position?.start.line ?? 0)} className={styles.h3}>
+                {children}
+              </h3>
+            ),
             a: ({ href, children }) => {
               const isExternal = href?.startsWith('http');
               return (
@@ -90,19 +82,16 @@ export function Note() {
                 </a>
               );
             },
-            code({ className, children, ...props }) {
-              const match = /language-(\w+)/.exec(className ?? '');
-              if (!match) {
-                return (
-                  <code className={styles.inlineCode} {...props}>
-                    {children}
-                  </code>
-                );
+            // 區塊 code 是 <pre><code>，行內 code 只有 <code>
+            pre({ children }) {
+              if (!isValidElement<{ className?: string; children?: unknown }>(children)) {
+                return <pre>{children}</pre>;
               }
-              return (
-                <CodeBlock lang={match[1]} code={String(children).replace(/\n$/, '')} />
-              );
+              const { className, children: code } = children.props;
+              const lang = /language-(\w+)/.exec(className ?? '')?.[1] ?? 'text';
+              return <CodeBlock lang={lang} code={String(code).replace(/\n$/, '')} />;
             },
+            code: ({ children }) => <code className={styles.inlineCode}>{children}</code>,
           }}
         >
           {text}

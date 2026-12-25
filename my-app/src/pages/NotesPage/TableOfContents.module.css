@@ -27,18 +27,24 @@
 .item[data-active='true'] {
   border-left-color: var(--app-accent);
 }
-.item[data-active='true'] a {
+.item[data-active='true'] button {
   color: var(--app-accent);
   font-weight: 500;
 }
 .itemIndent {
   padding-left: var(--space-4);
 }
-.item a {
-  color: var(--app-fg-muted);
-  text-decoration: none;
+.item button {
   display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--app-fg-muted);
+  cursor: pointer;
 }
-.item a:hover {
+.item button:hover {
   color: var(--app-fg);
 }

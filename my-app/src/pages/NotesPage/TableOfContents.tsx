@@ -42,11 +42,18 @@ export function TableOfContents({ headings }: Props) {
           <li
             key={h.id}
             data-active={activeId === h.id}
-            className={
-              h.level === 3 ? `${styles.item} ${styles.itemIndent}` : styles.item
-            }
+            className={h.level === 3 ? `${styles.item} ${styles.itemIndent}` : styles.item}
           >
-            <a href={`#${h.id}`}>{h.text}</a>
+            <button
+              type="button"
+              onClick={() =>
+                document
+                  .getElementById(h.id)
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }
+            >
+              {h.text}
+            </button>
           </li>
         ))}
       </ul>

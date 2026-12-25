@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { ToolsLanding } from './ToolsLanding';
 import { CheckCookieDiff } from './tools/CheckCookieDiff';
@@ -15,6 +15,7 @@ export default function ToolsPage() {
           <Route index element={<ToolsLanding />} />
           <Route path="cookie-diff" element={<CheckCookieDiff />} />
           <Route path="duplication-check" element={<CheckDuplicationItems />} />
+          <Route path="*" element={<Navigate to="/tools" replace />} />
         </Routes>
       </main>
     </div>

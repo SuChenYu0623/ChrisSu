@@ -8,7 +8,8 @@
 - CSS Modules + CSS variables（design tokens）
 - React Router 6（HashRouter — 規避 GitHub Pages SPA 重整 404）
 - ESLint 9（flat config）+ Prettier 3
-- GitHub Actions：CI（lint + typecheck + build）+ 自動部署到 `gh-pages` 分支
+- Vitest（`src/lib/` 的單元測試）
+- GitHub Actions：CI（lint + typecheck + test + build）+ 自動部署到 `gh-pages` 分支
 
 ## 開發
 
@@ -29,6 +30,7 @@ npm run dev
 | `npm run preview` | 本機跑 production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript 編譯檢查 |
+| `npm run test` | 單元測試（vitest） |
 | `npm run format` | Prettier 格式化 |
 | `npm run deploy` | 手動部署到 gh-pages（CI 已自動處理） |
 
@@ -39,9 +41,10 @@ src/
   main.tsx                 # Vite 入口
   App.tsx                  # HashRouter + routes
   vite-env.d.ts
-  components/              # 跨頁面共用（NavigationBar / TextArea / DefaultImage）
+  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton / DefaultImage）
   data/                    # 集中所有硬編碼資料（profile / notes / tools / photos / nav）
-  hooks/                   # 共用 hook（useCopyToClipboard）
+  hooks/                   # 共用 hook（useTheme）
+  lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / shiki）
   types/                   # 共用型別
   styles/globals.css       # CSS variables + reset + 全域樣式
   pages/
