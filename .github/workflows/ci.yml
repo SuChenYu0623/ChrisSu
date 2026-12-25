@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [master]
 
+# 預設唯讀，只有 deploy job 另外取得寫入權限
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
