@@ -22,7 +22,7 @@
 - [ ] `ToolsPage.module.css` 的 `.col2` / `.col6` / `.col4` 是舊命名。
 - [ ] `public/home_icon.jpg` 同時當 favicon、apple-touch-icon 與 manifest 圖示，沒有各尺寸的版本。
 
-## 內容（主要問題處理完再討論）
+## 內容
 
 - [ ] 待寫的筆記題目（原本只有「待補」的 31 篇已移除，要寫時照 `docs/content-guide.md` 的格式加回來）：
   - Cheatsheet：Pandas & Numpy、MSSQL 速查、PostgreSQL 速查、Elasticsearch 速查、Docker / docker-compose、gcloud / gsutil、Redis 指令、Git 速查
@@ -31,10 +31,11 @@
   - Frontend：React HOOK 整理、Next.js App Router 心得、Chrome Extension 開發筆記
   - DevOps & Cloud：Docker / docker-compose 從零到部署、GCP Cloud Run 實戰、GCS 檔案管理模式、Gemini / Vertex AI API 整合
   - Workflow：Spec-driven dev with Claude：完整流程、Code review prompt 模板、跟 AI 協作的反模式、Plan / spec 文件的長期維護
-- [ ] Projects 的描述太薄，強項（爬蟲系統、spec 驅動流程）沒有對應作品。
-- [ ] Tools 只有 2 個。
+- [ ] Tools 只有 2 個，跟新定位關係不大：決定要不要整頁拿掉。
 - [ ] Photos 只有 1 本相簿 6 張。
-- [ ] About 公開完整生日，建議至少拿掉日期。
+- [ ] 首頁的「4 年 5 個月」是靜態文字（Hero 說明與 About 卡片各一處），要手動更新。
+- [ ] 四篇案例是主軸層級的總覽，某一節長大後依 `docs/content-guide.md` 拆成獨立筆記。
+- [ ] 出生日期仍在 git 歷史裡（2026-12-26 已從現行檔案移除，歷史未重寫）。
 - [ ] About 頭像是貓圖，以履歷用途辨識度低。
 
 ## SEO 與架構
