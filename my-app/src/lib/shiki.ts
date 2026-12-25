@@ -1,32 +1,33 @@
-import type { Highlighter } from 'shiki';
-import { createHighlighter } from 'shiki';
+import type { HighlighterCore } from 'shiki/core';
+import { createHighlighterCore } from 'shiki/core';
+import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
-let highlighterPromise: Promise<Highlighter> | null = null;
+let highlighterPromise: Promise<HighlighterCore> | null = null;
 
 export const NOTES_THEMES = {
   light: 'github-light',
   dark: 'github-dark',
 } as const;
 
-export const NOTES_LANGS = [
-  'python',
-  'javascript',
-  'typescript',
-  'tsx',
-  'jsx',
-  'bash',
-  'shell',
-  'json',
-  'css',
-  'html',
-  'markdown',
-] as const;
-
-export function getHighlighter(): Promise<Highlighter> {
+/** 只打包列出的語言與主題；筆記要用新語言時在這裡加一行 */
+export function getHighlighter(): Promise<HighlighterCore> {
   if (!highlighterPromise) {
-    highlighterPromise = createHighlighter({
-      themes: [NOTES_THEMES.light, NOTES_THEMES.dark],
-      langs: [...NOTES_LANGS],
+    highlighterPromise = createHighlighterCore({
+      themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+      langs: [
+        import('shiki/langs/python.mjs'),
+        import('shiki/langs/javascript.mjs'),
+        import('shiki/langs/typescript.mjs'),
+        import('shiki/langs/tsx.mjs'),
+        import('shiki/langs/jsx.mjs'),
+        import('shiki/langs/bash.mjs'),
+        import('shiki/langs/shell.mjs'),
+        import('shiki/langs/json.mjs'),
+        import('shiki/langs/css.mjs'),
+        import('shiki/langs/html.mjs'),
+        import('shiki/langs/markdown.mjs'),
+      ],
+      engine: createJavaScriptRegexEngine(),
     });
   }
   return highlighterPromise;
