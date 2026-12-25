@@ -10,7 +10,6 @@ export const profile: Profile = {
   birthday: '1999/06/23',
   school: 'National Kaohsiung University of Science and Technology (EE)',
   company: '大數據股份有限公司',
-  programLanguages: ['JavaScript', 'Python', 'C', 'Solidity'],
   skillGroups: [
     {
       label: 'Languages',

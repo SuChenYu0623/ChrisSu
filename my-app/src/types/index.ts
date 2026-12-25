@@ -11,7 +11,6 @@ export type Profile = {
   birthday: string;
   school: string;
   company: string;
-  programLanguages: string[];
   skillGroups: SkillGroup[];
   avatarSrc: string;
   githubUrl: string;

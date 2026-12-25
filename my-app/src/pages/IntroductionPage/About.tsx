@@ -1,11 +1,13 @@
 import { profile } from '../../data/profile';
 import styles from './IntroductionPage.module.css';
 
+const languages = profile.skillGroups.find((group) => group.label === 'Languages')?.items ?? [];
+
 export function About() {
   const cards: { label: string; value: string }[] = [
     { label: 'Born', value: profile.birthday },
     { label: 'Education', value: profile.school },
-    { label: 'Languages', value: profile.programLanguages.join(', ') },
+    { label: 'Languages', value: languages.join(', ') },
     { label: 'Currently', value: profile.company },
   ];
   return (
