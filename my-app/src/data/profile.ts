@@ -17,7 +17,7 @@ export const profile: Profile = {
       org: '大數據股份有限公司',
       role: '資深軟體工程師',
       summary:
-        '一人完成企業盡調平台的全端開發，負責金融業 PoC 的 LLM 告警與素材生成，並維運 46 個資料源的收錄。',
+        '一人完成企業盡調平台的全端開發，負責金融業 PoC 的 LLM 告警與素材生成，並自建 46 個資料源的收錄。',
     },
     {
       period: '2022/7 – 2025/8',
@@ -121,7 +121,7 @@ export const projects: Project[] = [
   },
   {
     title: '數據工程',
-    description: '把 46 個格式各異的資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。',
+    description: '把 36 個格式各異的政府資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。',
     tags: ['ETL', 'PostgreSQL', 'Elasticsearch'],
     notePath: '/notes/work/data-engineering',
   },

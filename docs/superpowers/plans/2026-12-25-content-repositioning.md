@@ -15,7 +15,7 @@
 ## Global Constraints
 
 - 所有指令在 `my-app/` 下執行。
-- 文章與資料的事實只能來自 spec；spec 沒寫的事蹟與數字不得出現。NBA Fantasy 那篇的來源是公開 repo `SuChenYu0623/nba-fantasy-analysis` 的 README 與其 `docs/superpowers/specs/2026-10-02-data-warehouse-design.md`。
+- 文章與資料的事實以使用者的履歷為上限（spec 第 5 節是骨架）；履歷沒有的事蹟與數字不得出現。NBA Fantasy 那篇的來源是公開 repo `SuChenYu0623/nba-fantasy-analysis` 的 README 與其 `docs/superpowers/specs/2026-10-02-data-warehouse-design.md`。
 - spec「公開內容的規則」六條適用於網站內容、commit message 與所有文件：不出現客戶名稱、內部產品代號、主機與拓撲、資料表與欄位實名、電話、地址、出生日期；資料擷取不寫可照做的步驟、不貼相關程式碼。
 - 不新增或移除依賴套件（因此不加 jsdom，元件行為以瀏覽器實測驗證）。
 - Tools 頁、Photos 頁不動。
@@ -26,7 +26,7 @@
 
 ## Review Focus
 
-1. **文章內容超出 spec**：審查者逐句對照 spec 第 5 節的大綱，任何 spec 沒有的數字、專有名稱或事蹟都算缺陷。沒有測試能擋，只能人工比對。
+1. **文章內容超出履歷**：審查者逐句對照使用者的履歷，任何履歷沒有的數字、專有名稱或事蹟都算缺陷。沒有測試能擋，只能人工比對。
 2. **卡片內的巢狀連結**：標題連結與 GitHub 圖示不可互相包覆；鍵盤 Tab 應能分別聚焦兩者。
 3. **窄螢幕**：About 時間軸與 Projects 卡片在手機寬度不得橫向溢出（前幾輪都沒能實測手機寬度，這次若仍無法縮窗要明說）。
 4. **舊網址**：已刪筆記的網址應顯示「找不到這篇筆記」，已刪分類的網址應導回 `/notes`，不得白畫面。

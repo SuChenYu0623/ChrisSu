@@ -87,7 +87,7 @@
 
   兩筆工作各附一句話：
 
-  - 大數據：一人完成企業盡調平台的全端開發，負責金融業 PoC 的 LLM 告警與素材生成，並維運 46 個資料源的收錄。
+  - 大數據：一人完成企業盡調平台的全端開發，負責金融業 PoC 的 LLM 告警與素材生成，並自建 46 個資料源的收錄。
   - BigGo：電商數據收錄。以 Chrome Extension 與原生 JavaScript 維運約 600～700 個電商網站的資料擷取，並負責接收爬蟲資料的 API 與團隊共用的查詢工具。
 
   學士那筆也附一句話：大學期間以 React、React Native 開發多個網頁與 App；專題為區塊鏈藝術品交易平台（Solidity 智能合約加 web3.js），獲系上專題製作競賽佳作。
@@ -128,7 +128,7 @@
 | 卡片標題 | 說明 | tags |
 |---|---|---|
 | AI 應用 | LLM 事件告警、合規素材生成，以及用 Claude Code 建立的無人值守查證流程。 | LLM · Agentic · Claude Code |
-| 數據工程 | 把 46 個格式各異的資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。 | ETL · PostgreSQL · Elasticsearch |
+| 數據工程 | 把 36 個格式各異的政府資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。 | ETL · PostgreSQL · Elasticsearch |
 | 資料擷取 | 從 600～700 個電商站的 Chrome Extension 收錄，到高防護平台的分層擷取、排程併發與穩定性。 | Crawler · Chrome Extension · Playwright |
 | NBA Fantasy 資料倉儲 | 個人專案。raw、staging、mart 三層的 PostgreSQL 資料倉儲，以 dbt 建模、每日排程更新。GitHub：`https://github.com/SuChenYu0623/nba-fantasy-analysis` | dbt · PostgreSQL · Python |
 | 這個網站 | 以 spec 驅動流程與 Claude Code 開發，設計文件與計畫都在 repo 裡。GitHub：`https://github.com/SuChenYu0623/ChrisSu` | React · TypeScript · Vite |
@@ -168,7 +168,7 @@
 - 電商數據收錄（第一份工作，3 年 2 個月）：以 Chrome Extension 與原生 JavaScript 為約 600～700 個電商網站設定 selector 與爬取流程，必要時直接呼叫網站 API；負責日常維護、改版與異常排查。從 header、cookie、local storage 與請求流程判斷資料來自靜態 HTML、AJAX 或 API，再選擇擷取方式。接收爬蟲資料的 API 以 Pydantic 驗證格式後送入 RabbitMQ；把原本分散在多個工具的資料與 log 查詢整合成團隊共用的查詢工具。
 - Chrome Extension 的延續：現職仍以 Chrome Extension（MV3）補抓單篇資料，並在頁面環境直接執行原生 JS 請求。
 - 依防護強度分層擷取：HTTP 直連、瀏覽器暖機後交給 HTTP 接手、完整瀏覽器。前一份工作的封包判斷方式延續到這裡。
-- 高防護平台：平台簽章改版後重建並跨 7 個 SDK 版本維持收錄；驗證碼以地端模型為主；帳號池與瀏覽器池。只列項目與結果。
+- 高防護平台：平台簽章改版後重建並跨 7 個 SDK 版本維持收錄；驗證碼以 YOLO 系列模型為主；帳號池與瀏覽器池。只列項目與結果。
 - 排程與併發：以任務型別派發與串接的排程管理器；錯誤分類重試；服務間背壓與動態降速；找出凍結 event loop 的同步呼叫並改為非同步。
 - 穩定性：區分被擋與真的沒資料、異常頁自動存證、記憶體與連線洩漏修正。
 - 成果：每日追蹤 5,000 個頻道；一輪 21,197 個地點由 10 小時跑不完縮短為 74 分鐘、0 失敗；驗證碼最壞等待由 500 秒降到 60 秒；監測一週 161 輪最終被擋 2 次。
