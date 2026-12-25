@@ -4,50 +4,101 @@ import BG_IMG from '../images/BG.jpg';
 export const profile: Profile = {
   cnName: '蘇禎佑',
   enName: 'Chris Su',
-  tagline: 'Crawler Engineer & Full Stack',
+  tagline: 'AI 應用 / 數據工程（ETL + Data Mart）',
   description:
-    '寫爬蟲、做前端、也碰後端與 DevOps。能獨立搭建一套爬蟲系統，從排程、爬取、資料流到部署一手包辦。目前在大數據股份有限公司，最近一年逐步把工作流程轉換成用 spec 規劃 + Claude 寫程式，自己更多時間放在架構與流程優化上。',
-  birthday: '1999/06/23',
+    '4 年 5 個月的後端與資料擷取經驗。做產品以需求為主體，適合的情境才導入 LLM；長期以 Claude Code 協作開發，並建立無人值守的 Agentic 流程。擅長把格式各異的資料源整理成可溯源、可重跑的資料管線，從資料建模、排程回補到對外查詢一手完成。',
   school: 'National Kaohsiung University of Science and Technology (EE)',
   company: '大數據股份有限公司',
+  experienceLength: '4 年 5 個月',
+  certification: 'Claude Certified Architect – Foundations（2026/11）',
+  experience: [
+    {
+      period: '2025/9 – 現在',
+      org: '大數據股份有限公司',
+      role: '資深軟體工程師',
+      summary:
+        '一人完成企業盡調平台的全端開發，負責金融業 PoC 的 LLM 告警與素材生成，並維運 46 個資料源的收錄。',
+    },
+    {
+      period: '2022/7 – 2025/8',
+      org: 'BigGo（樂方股份有限公司）',
+      role: 'Crawler Engineer',
+      summary:
+        '電商數據收錄：以 Chrome Extension 與原生 JavaScript 維運約 600～700 個電商網站。',
+    },
+    {
+      period: '2021/9 – 2025/7',
+      org: '國立高雄科技大學',
+      role: '電機工程系 碩士',
+    },
+    {
+      period: '2016/9 – 2021/7',
+      org: '國立高雄應用科技大學',
+      role: '電機工程系 學士',
+      summary: '以 React、React Native 開發多個網頁與 App；區塊鏈藝術品交易平台專題獲系上競賽佳作。',
+    },
+  ],
   skillGroups: [
     {
-      label: 'Languages',
-      items: ['Python', 'JavaScript', 'C', 'Solidity'],
-    },
-    {
-      label: 'Frontend',
-      items: ['React', 'Next.js', 'Chrome Extension'],
-    },
-    {
-      label: 'Backend',
-      items: ['FastAPI'],
-    },
-    {
-      label: 'Database',
-      items: ['MSSQL', 'PostgreSQL', 'Elasticsearch'],
-    },
-    {
-      label: 'Queue & Cache',
-      items: ['RabbitMQ', 'Redis'],
-    },
-    {
-      label: 'Crawling',
+      label: 'AI / LLM',
       items: [
-        'JS（F12 inline）',
-        'requests / httpx / curl-cffi',
-        'Scrapy',
-        'Playwright',
-        '逆向解密',
+        'Claude Code（skill / plugin / subagent）',
+        'Agentic 流程設計',
+        'Gemini API',
+        '結構化輸出（Pydantic）',
+        '生成品質控管',
+        'YOLO / Cloud Vision OCR',
       ],
     },
     {
-      label: 'DevOps',
-      items: ['Docker', 'Docker Compose', 'GCP Cloud Run', 'GCS', 'Gemini', 'Vertex AI'],
+      label: 'Data Engineering',
+      items: [
+        '資料建模與去重鍵',
+        '原始 / 整理分層',
+        'dbt',
+        'Airflow',
+        'Cloud Run Job + Cloud Scheduler',
+        '跨資料庫回補與同步',
+        '資料品質監控',
+      ],
+    },
+    {
+      label: 'Database & Search',
+      items: ['PostgreSQL（含 TimescaleDB）', 'MSSQL', 'MySQL', 'Elasticsearch', 'Redis', 'RabbitMQ'],
+    },
+    {
+      label: 'Backend',
+      items: ['Python', 'FastAPI', 'Pydantic', 'SQLAlchemy 2.0（async）', 'Alembic', 'Pytest'],
+    },
+    {
+      label: 'Cloud & DevOps',
+      items: [
+        'GCP Cloud Run',
+        'Cloud SQL',
+        'Cloud Storage',
+        'Docker / Docker Compose',
+        'GitHub Actions',
+        'GitLab CI',
+      ],
+    },
+    {
+      label: 'Data Acquisition',
+      items: [
+        'curl-cffi / httpx / Scrapy',
+        'Playwright / Patchright',
+        'Chrome DevTools Protocol',
+        'Chrome Extension（MV3）',
+        '簽章逆向',
+        '排程與併發控制',
+      ],
+    },
+    {
+      label: 'Frontend',
+      items: ['React', 'TypeScript', 'Vite', 'Next.js', 'React Native'],
     },
     {
       label: 'Workflow',
-      items: ['Spec-driven development with Claude (superpowers)'],
+      items: ['Spec-driven development with Claude Code'],
     },
   ],
   avatarSrc: BG_IMG,

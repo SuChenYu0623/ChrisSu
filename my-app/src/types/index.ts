@@ -3,14 +3,23 @@ export type SkillGroup = {
   items: string[];
 };
 
+export type Experience = {
+  period: string;
+  org: string;
+  role: string;
+  summary?: string;
+};
+
 export type Profile = {
   cnName: string;
   enName: string;
   tagline: string;
   description: string;
-  birthday: string;
   school: string;
   company: string;
+  experienceLength: string;
+  certification: string;
+  experience: Experience[];
   skillGroups: SkillGroup[];
   avatarSrc: string;
   githubUrl: string;
