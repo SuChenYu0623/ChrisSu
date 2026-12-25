@@ -474,7 +474,7 @@ import crawlerImg from '../images/web-crawler.png';
 export const profile: Profile = {
   cnName: '蘇禎佑',
   enName: 'chris',
-  birthday: '1999/06/23',
+  birthday: 'YYYY/MM/DD',
   school: 'National Kaohsiung University of Science and Technology EE',
   company: 'BigGo 樂方股份有限公司',
   programLanguages: 'JavaScript, Python, C, solidity',
