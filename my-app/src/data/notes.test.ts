@@ -24,3 +24,22 @@ describe('筆記索引與檔案一致', () => {
     expect(noteCategories.filter((c) => c.notes.length === 0)).toEqual([]);
   });
 });
+
+describe('案例分類', () => {
+  const work = noteCategories[0];
+  const slugs = ['ai-applications', 'data-engineering', 'data-acquisition', 'nba-fantasy-warehouse'];
+  test('排在第一個，四篇依序', () => {
+    expect(work.key).toBe('work');
+    expect(work.label).toBe('案例');
+    expect(work.notes.map((n) => n.slug)).toEqual(slugs);
+  });
+  test.each(slugs)('%s 照固定結構', (slug) => {
+    const md = readFileSync(join(notesDir, 'work', `${slug}.md`), 'utf8');
+    const lines = md.split('\n');
+    const h2 = lines.filter((l) => l.startsWith('## ')).map((l) => l.slice(3).trim());
+    expect(h2.slice(0, 4)).toEqual(['目的', '遇到的問題', '做法', '成果']);
+    expect(h2.slice(4).filter((h) => !['取捨與限制', '相關'].includes(h))).toEqual([]);
+    // 標題下要有一行引用格式的結論
+    expect(lines.slice(1, 4).some((l) => l.startsWith('> '))).toBe(true);
+  });
+});

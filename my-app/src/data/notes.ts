@@ -2,6 +2,11 @@ import type { NoteCategory } from '../types';
 
 export const noteCategories: NoteCategory[] = [
   {
+    key: 'work',
+    label: '案例',
+    notes: [{ slug: 'ai-applications', title: 'AI 應用' }],
+  },
+  {
     key: 'cheatsheet',
     label: 'Cheatsheet',
     notes: [
