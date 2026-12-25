@@ -23,8 +23,7 @@ export const profile: Profile = {
       period: '2022/7 – 2025/8',
       org: 'BigGo（樂方股份有限公司）',
       role: 'Crawler Engineer',
-      summary:
-        '電商數據收錄：以 Chrome Extension 與原生 JavaScript 維運約 600～700 個電商網站。',
+      summary: '電商數據收錄：以 Chrome Extension 與原生 JavaScript 維運約 600～700 個電商網站。',
     },
     {
       period: '2021/9 – 2025/7',
@@ -35,7 +34,8 @@ export const profile: Profile = {
       period: '2016/9 – 2021/7',
       org: '國立高雄應用科技大學',
       role: '電機工程系 學士',
-      summary: '以 React、React Native 開發多個網頁與 App；區塊鏈藝術品交易平台專題獲系上競賽佳作。',
+      summary:
+        '以 React、React Native 開發多個網頁與 App；區塊鏈藝術品交易平台專題獲系上競賽佳作。',
     },
   ],
   skillGroups: [
@@ -64,7 +64,14 @@ export const profile: Profile = {
     },
     {
       label: 'Database & Search',
-      items: ['PostgreSQL（含 TimescaleDB）', 'MSSQL', 'MySQL', 'Elasticsearch', 'Redis', 'RabbitMQ'],
+      items: [
+        'PostgreSQL（含 TimescaleDB）',
+        'MSSQL',
+        'MySQL',
+        'Elasticsearch',
+        'Redis',
+        'RabbitMQ',
+      ],
     },
     {
       label: 'Backend',
@@ -106,6 +113,42 @@ export const profile: Profile = {
 };
 
 export const projects: Project[] = [
+  {
+    title: 'AI 應用',
+    description: 'LLM 事件告警、合規素材生成，以及用 Claude Code 建立的無人值守查證流程。',
+    tags: ['LLM', 'Agentic', 'Claude Code'],
+    notePath: '/notes/work/ai-applications',
+  },
+  {
+    title: '數據工程',
+    description: '把 46 個格式各異的資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。',
+    tags: ['ETL', 'PostgreSQL', 'Elasticsearch'],
+    notePath: '/notes/work/data-engineering',
+  },
+  {
+    title: '資料擷取',
+    description:
+      '從 600～700 個電商站的 Chrome Extension 收錄，到高防護平台的分層擷取、排程併發與穩定性。',
+    tags: ['Crawler', 'Chrome Extension', 'Playwright'],
+    notePath: '/notes/work/data-acquisition',
+  },
+  {
+    title: 'NBA Fantasy 資料倉儲',
+    description:
+      '個人專案。raw、staging、mart 三層的 PostgreSQL 資料倉儲，以 dbt 建模、每日排程更新。',
+    tags: ['dbt', 'PostgreSQL', 'Python'],
+    notePath: '/notes/work/nba-fantasy-warehouse',
+    githubUrl: 'https://github.com/SuChenYu0623/nba-fantasy-analysis',
+  },
+  {
+    title: '這個網站',
+    description: '以 spec 驅動流程與 Claude Code 開發，設計文件與計畫都在 repo 裡。',
+    tags: ['React', 'TypeScript', 'Vite'],
+    githubUrl: 'https://github.com/SuChenYu0623/ChrisSu',
+  },
+];
+
+export const earlyProjects: Project[] = [
   {
     title: 'SocialMedia',
     description: '社群媒體前端 demo，含貼文、留言、追蹤功能。',

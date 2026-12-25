@@ -254,6 +254,23 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+.projectsSubLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-fg-muted);
+  margin: var(--space-5) 0 var(--space-3);
+}
+/* 早期作品：比主要卡片輕 */
+.projectsListCompact {
+  gap: var(--space-2);
+}
+.projectsListCompact .projectCard {
+  padding: var(--space-3);
+  background: transparent;
+}
+.projectsListCompact .projectTitle {
+  font-size: 15px;
+}
 .projectCard {
   background: var(--app-bg-elevated);
   border: 1px solid var(--app-border);
@@ -281,6 +298,14 @@
   font-weight: 600;
   color: var(--app-fg);
   margin: 0 0 4px;
+}
+.projectTitleLink {
+  color: inherit;
+  text-decoration: none;
+}
+.projectTitleLink:hover,
+.projectTitleLink:focus-visible {
+  color: var(--app-accent);
 }
 .projectTags {
   font-size: 12px;
