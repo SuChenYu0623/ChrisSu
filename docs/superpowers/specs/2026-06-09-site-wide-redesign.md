@@ -318,7 +318,7 @@ export const profile: Profile = {
   tagline: 'Crawler Engineer & Front End',
   description:
     '我寫爬蟲、做 React、玩智能合約。目前在 BigGo 樂方股份有限公司，興趣是把資料變成有用的工具。',
-  birthday: '1999/06/23',
+  birthday: 'YYYY/MM/DD',
   school: 'National Kaohsiung University of Science and Technology (EE)',
   company: 'BigGo 樂方股份有限公司',
   programLanguages: ['JavaScript', 'Python', 'C', 'Solidity'],

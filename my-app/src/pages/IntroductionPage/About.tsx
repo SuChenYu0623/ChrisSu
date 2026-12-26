@@ -1,15 +1,14 @@
 import { profile } from '../../data/profile';
 import styles from './IntroductionPage.module.css';
 
-const languages = profile.skillGroups.find((group) => group.label === 'Languages')?.items ?? [];
+const cards: { label: string; value: string }[] = [
+  { label: 'Education', value: profile.school },
+  { label: 'Currently', value: profile.company },
+  { label: 'Experience', value: profile.experienceLength },
+  { label: 'Certification', value: profile.certification },
+];
 
 export function About() {
-  const cards: { label: string; value: string }[] = [
-    { label: 'Born', value: profile.birthday },
-    { label: 'Education', value: profile.school },
-    { label: 'Languages', value: languages.join(', ') },
-    { label: 'Currently', value: profile.company },
-  ];
   return (
     <section className={styles.section}>
       <h2 className={styles.sectionLabel}>About</h2>
@@ -21,6 +20,20 @@ export function About() {
           </div>
         ))}
       </div>
+      <ol className={styles.timeline}>
+        {profile.experience.map((item) => (
+          <li key={item.period} className={styles.timelineItem}>
+            <p className={styles.timelinePeriod}>{item.period}</p>
+            <div>
+              <p className={styles.timelineTitle}>
+                {item.org}
+                <span className={styles.timelineRole}>{item.role}</span>
+              </p>
+              {item.summary && <p className={styles.timelineSummary}>{item.summary}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
