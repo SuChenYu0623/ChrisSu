@@ -44,6 +44,15 @@ export const projectCategories: ProjectCategory[] = [
         period: '2026',
         githubUrl: 'https://github.com/SuChenYu0623/nba-fantasy-analysis',
       },
+      {
+        slug: 'ingestion-monitoring',
+        title: '收錄監控與資料品質驗測',
+        summary:
+          '每小時檢查各來源有沒有寫入的監控與 dashboard，加上收錄延遲與關鍵字涵蓋率的量測工具。',
+        tags: ['Python', 'Elasticsearch', 'FastAPI', 'Airflow'],
+        source: 'company',
+        period: '2026',
+      },
     ],
   },
   {
@@ -62,6 +71,33 @@ export const projectCategories: ProjectCategory[] = [
         tags: ['Python', 'Playwright', 'Redis', 'FastAPI'],
         source: 'company',
         period: '2025–2026',
+      },
+      {
+        slug: 'search-ads-and-seo-monitoring',
+        title: '搜尋廣告與 SEO 監測',
+        summary:
+          '每小時監測品牌關鍵字的廣告版位與自然排名，把「0 則廣告」分成沒投放、版位留空與被擋。',
+        tags: ['Python', 'Scrapy', 'Patchright'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'council-records-and-audio',
+        title: '議會議事錄與會議音訊收錄',
+        summary:
+          '收錄兩個議會的會議紀錄與音訊；寫入不可逆，無法確認就當失敗，並以法定公開期限訂出對帳規範。',
+        tags: ['Python', 'ffmpeg', 'Docker', 'cron'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'teacher-recruitment-brochures',
+        title: '教師甄選簡章爬蟲',
+        summary: '每天抓取教師選聘網的簡章附件並判讀成可篩選的 CSV；判讀不出來就留空並標記，不猜。',
+        tags: ['Python', 'requests', 'pytest', 'launchd'],
+        source: 'personal',
+        period: '2026',
+        githubUrl: 'https://github.com/SuChenYu0623/crawl-personnel',
       },
     ],
   },
