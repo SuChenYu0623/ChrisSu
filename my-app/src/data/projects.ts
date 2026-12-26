@@ -14,7 +14,17 @@ export const projectCategories: ProjectCategory[] = [
     description: 'LLM 事件告警、合規素材生成，以及用 Claude Code 建立的無人值守查證流程。',
     tags: ['LLM', 'Agentic', 'Claude Code'],
     overviewNotePath: '/notes/work/ai-applications',
-    projects: [],
+    projects: [
+      {
+        slug: 'sentiment-alert-and-content',
+        title: '金融業輿情告警與合規素材生成',
+        summary:
+          '每小時輿情告警與置入素材生成：LLM 負責判讀與聚類，規則、寄送與放行維持確定性與人工把關。',
+        tags: ['LLM', 'Gemini', 'FastAPI', 'Cloud Run'],
+        source: 'company',
+        period: '2026',
+      },
+    ],
   },
   {
     key: 'data-engineering',

@@ -32,6 +32,9 @@ describe('專案索引', () => {
       ['data-acquisition', '資料擷取'],
     ]);
   });
+  test('每個大類至少一個專案', () => {
+    expect(projectCategories.filter((c) => c.projects.length === 0)).toEqual([]);
+  });
   test('索引與 md 檔一一對應', () => {
     expect(listed.filter((p) => !onDisk.includes(p))).toEqual([]);
     expect(onDisk.filter((p) => !listed.includes(p))).toEqual([]);
