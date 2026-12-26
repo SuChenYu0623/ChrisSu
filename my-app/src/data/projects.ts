@@ -42,6 +42,25 @@ export const projectCategories: ProjectCategory[] = [
         source: 'company',
         period: '2026',
       },
+      {
+        slug: 'crawler-exploration-skill',
+        title: '探索網站並產出爬蟲的 skill',
+        summary:
+          '給一個網址，由便宜到貴探查所有可行的爬法並列表比較，等人核可後才量測速率、寫出爬蟲。',
+        tags: ['Claude Code', 'Python', 'pytest'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'news-image-captioning',
+        title: '新聞圖片描述模型',
+        summary:
+          '用自己收集的新聞圖片微調 BLIP：同一份測試集的 CIDEr 從 0.33 提高到 0.46，SPICE 沒有變。',
+        tags: ['PyTorch', 'BLIP', 'Python'],
+        source: 'personal',
+        period: '2025',
+        githubUrl: 'https://github.com/SuChenYu0623/VLM',
+      },
     ],
   },
   {
@@ -77,6 +96,14 @@ export const projectCategories: ProjectCategory[] = [
         summary:
           '把二十多個公開資料來源整理進同一個 PostgreSQL：以統一編號關聯、保守回填，分層只做到必要的程度。',
         tags: ['PostgreSQL', 'SQL', 'Python'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'creator-account-linking',
+        title: 'KOL 跨平台帳號關聯與每日指標',
+        summary: '用確定性規則把上百萬個社群頻道收斂成創作者主檔並記錄粉絲時序；每日指標為協作。',
+        tags: ['Python', 'Elasticsearch', 'PostgreSQL', 'Redis'],
         source: 'company',
         period: '2026',
       },
