@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { getHighlighter, NOTES_THEMES } from '../../lib/shiki';
-import { CopyButton } from '../../components/CopyButton';
+import { getHighlighter, NOTES_THEMES } from '../lib/shiki';
+import { CopyButton } from './CopyButton';
 import styles from './CodeBlock.module.css';
 
 type Props = { lang: string; code: string };
