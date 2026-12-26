@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import type { NoteCategory } from '../../types';
 import styles from './NotesPage.module.css';
 

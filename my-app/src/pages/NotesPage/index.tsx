@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import { Sidebar } from './Sidebar';
 import { Note } from './Note';
 import { NotesLanding } from './NotesLanding';

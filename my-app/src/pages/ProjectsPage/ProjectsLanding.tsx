@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { projectCategories, projectPath } from '../../data/projects';
 import { ProjectList } from './ProjectList';
 import styles from './ProjectsPage.module.css';

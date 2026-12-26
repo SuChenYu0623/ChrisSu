@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import type { Album } from '../../types';
 import styles from './AlbumCover.module.css';
 

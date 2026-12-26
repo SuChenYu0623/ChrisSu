@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { MarkdownArticle } from '../../components/MarkdownArticle';
 import { Breadcrumb } from './Breadcrumb';
 import { TableOfContents } from '../../components/TableOfContents';

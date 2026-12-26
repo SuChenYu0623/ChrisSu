@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import { ProjectsLanding } from './ProjectsLanding';
 import { ProjectCategoryPage } from './ProjectCategoryPage';
 import { ProjectPage } from './ProjectPage';

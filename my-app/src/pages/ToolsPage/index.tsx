@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router';
 import { Sidebar } from './Sidebar';
 import { ToolsLanding } from './ToolsLanding';
 import { CheckCookieDiff } from './tools/CheckCookieDiff';

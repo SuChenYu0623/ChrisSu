@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router';
 import { useTheme } from '../hooks/useTheme';
 import type { NavItem } from '../types';
 import styles from './NavigationBar.module.css';

@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router';
 import { PhotoLanding } from './PhotoLanding';
 import { AlbumDetail } from './AlbumDetail';
 import styles from './PhotoPage.module.css';

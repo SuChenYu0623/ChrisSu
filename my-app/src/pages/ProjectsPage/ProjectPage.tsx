@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { MarkdownArticle } from '../../components/MarkdownArticle';
 import { TableOfContents } from '../../components/TableOfContents';
 import { extractHeadings } from '../../lib/extractHeadings';

@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router';
 import { noteCategories } from '../../data/notes';
 import styles from './NotesLanding.module.css';
 
