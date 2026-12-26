@@ -77,7 +77,7 @@ export const projectCategories: ProjectCategory[] = [
         title: '搜尋廣告與 SEO 監測',
         summary:
           '每小時監測品牌關鍵字的廣告版位與自然排名，把「0 則廣告」分成沒投放、版位留空與被擋。',
-        tags: ['Python', 'Scrapy', 'Patchright', 'curl_cffi'],
+        tags: ['Python', 'Scrapy', 'Patchright'],
         source: 'company',
         period: '2026',
       },
@@ -85,7 +85,7 @@ export const projectCategories: ProjectCategory[] = [
         slug: 'council-records-and-audio',
         title: '議會議事錄與會議音訊收錄',
         summary:
-          '收錄兩個議會的會議紀錄與音訊；寫入不可逆，無法確認就當失敗，並以法定公開期限判斷是否收齊。',
+          '收錄兩個議會的會議紀錄與音訊；寫入不可逆，無法確認就當失敗，並以法定公開期限訂出對帳規範。',
         tags: ['Python', 'ffmpeg', 'Docker', 'cron'],
         source: 'company',
         period: '2026',
