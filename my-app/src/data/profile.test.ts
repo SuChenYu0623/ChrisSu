@@ -36,21 +36,14 @@ describe('個人資料', () => {
 
 describe('Projects', () => {
   const notePaths = noteCategories.flatMap((c) => c.notes.map((n) => `/notes/${c.key}/${n.slug}`));
-  test('五張新卡片依序', () => {
-    expect(projects.map((p) => p.title)).toEqual([
-      'AI 應用',
-      '數據工程',
-      '資料擷取',
-      'NBA Fantasy 資料倉儲',
-      '這個網站',
-    ]);
+  test('四張新卡片依序', () => {
+    expect(projects.map((p) => p.title)).toEqual(['AI 應用', '數據工程', '資料擷取', '這個網站']);
   });
   test('站內連結都指向存在的文章', () => {
     expect(projects.map((p) => p.notePath)).toEqual([
       '/notes/work/ai-applications',
       '/notes/work/data-engineering',
       '/notes/work/data-acquisition',
-      '/notes/work/nba-fantasy-warehouse',
       undefined,
     ]);
     expect(projects.filter((p) => p.notePath && !notePaths.includes(p.notePath))).toEqual([]);

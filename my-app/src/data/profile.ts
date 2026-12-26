@@ -133,14 +133,6 @@ export const projects: Project[] = [
     notePath: '/notes/work/data-acquisition',
   },
   {
-    title: 'NBA Fantasy 資料倉儲',
-    description:
-      '個人專案。raw、staging、mart 三層的 PostgreSQL 資料倉儲，以 dbt 建模、每日排程更新。',
-    tags: ['dbt', 'PostgreSQL', 'Python'],
-    notePath: '/notes/work/nba-fantasy-warehouse',
-    githubUrl: 'https://github.com/SuChenYu0623/nba-fantasy-analysis',
-  },
-  {
     title: '這個網站',
     description: '以 spec 驅動流程與 Claude Code 開發，設計文件與計畫都在 repo 裡。',
     tags: ['React', 'TypeScript', 'Vite'],

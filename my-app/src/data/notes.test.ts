@@ -27,13 +27,8 @@ describe('筆記索引與檔案一致', () => {
 
 describe('案例分類', () => {
   const work = noteCategories[0];
-  const slugs = [
-    'ai-applications',
-    'data-engineering',
-    'data-acquisition',
-    'nba-fantasy-warehouse',
-  ];
-  test('排在第一個，四篇依序', () => {
+  const slugs = ['ai-applications', 'data-engineering', 'data-acquisition'];
+  test('排在第一個，三篇依序', () => {
     expect(work.key).toBe('work');
     expect(work.label).toBe('案例');
     expect(work.notes.map((n) => n.slug)).toEqual(slugs);
