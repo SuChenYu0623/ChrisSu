@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { MarkdownArticle } from '../../components/MarkdownArticle';
 import { Breadcrumb } from './Breadcrumb';
-import { TableOfContents } from './TableOfContents';
+import { TableOfContents } from '../../components/TableOfContents';
 import { extractHeadings } from '../../lib/extractHeadings';
 import { noteCategories } from '../../data/notes';
 import styles from './NotesPage.module.css';

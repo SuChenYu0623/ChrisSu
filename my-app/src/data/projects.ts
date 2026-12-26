@@ -1,4 +1,9 @@
-import type { ProjectCategory, ProjectEntry } from '../types';
+import type { ProjectCategory, ProjectEntry, ProjectSource } from '../types';
+
+export const sourceLabel: Record<ProjectSource, string> = {
+  company: '公司專案',
+  personal: '個人專案',
+};
 
 // 陣列順序就是顯示順序。內文在 pages/ProjectsPage/projects/<大類>/<slug>.md，
 // 兩邊不一致時 projects.test.ts 會失敗。

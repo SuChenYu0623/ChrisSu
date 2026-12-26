@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { noteCategories } from './notes';
-import { earlyProjects, profile, projects } from './profile';
+import { earlyProjects, otherProjects, profile } from './profile';
 
 describe('個人資料', () => {
   test('定位', () => {
@@ -35,25 +34,13 @@ describe('個人資料', () => {
 });
 
 describe('Projects', () => {
-  const notePaths = noteCategories.flatMap((c) => c.notes.map((n) => `/notes/${c.key}/${n.slug}`));
-  test('四張新卡片依序', () => {
-    expect(projects.map((p) => p.title)).toEqual(['AI 應用', '數據工程', '資料擷取', '這個網站']);
+  test('首頁只剩「這個網站」與早期作品，大類卡片來自專案索引', () => {
+    expect(otherProjects.map((p) => p.title)).toEqual(['這個網站']);
+    expect([...otherProjects, ...earlyProjects].filter((p) => !p.githubUrl)).toEqual([]);
   });
-  test('站內連結都指向存在的文章', () => {
-    expect(projects.map((p) => p.notePath)).toEqual([
-      '/notes/work/ai-applications',
-      '/notes/work/data-engineering',
-      '/notes/work/data-acquisition',
-      undefined,
-    ]);
-    expect(projects.filter((p) => p.notePath && !notePaths.includes(p.notePath))).toEqual([]);
-  });
-  test('每張卡片至少有一個連結', () => {
-    expect([...projects, ...earlyProjects].filter((p) => !p.notePath && !p.githubUrl)).toEqual([]);
-  });
-  test('新卡片符合格式規範的字數上限', () => {
+  test('卡片符合格式規範的字數上限', () => {
     expect(
-      projects.filter(
+      otherProjects.filter(
         (p) => [...p.title].length > 20 || [...p.description].length > 60 || p.tags.length > 3,
       ),
     ).toEqual([]);
