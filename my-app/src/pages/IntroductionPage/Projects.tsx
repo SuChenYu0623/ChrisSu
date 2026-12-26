@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { earlyProjects, otherProjects } from '../../data/profile';
 import { projectCategories, projectPath } from '../../data/projects';
 import { ProjectCard } from './ProjectCard';

@@ -8,7 +8,7 @@
 - [ ] 相簿原圖 200–370 KB 直接當縮圖（需要新增圖片處理依賴）。
 - [ ] markdown 渲染的共用 chunk 323 kB（gzip 約 100 kB），主要是 react-markdown 與 shiki core；筆記頁與專案頁共用，進這兩種頁面才會載入。
 - [x] shiki 的 11 種語言在第一次顯示 code block 時全部載入，可改成用到才載入。 → 改成用到哪個語言才下載（`lib/shiki.ts`）。
-- [ ] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration），修正版只在 v7。本站沒有 SSR、沒有由使用者輸入決定的導向，實際風險低；升 v7 是大版本變更，需另外評估。
+- [x] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration）。 → 升到 v8（套件從 `react-router-dom` 換成 `react-router`），`npm audit` 回報 0 則。
 - [x] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle；可用 `npm audit fix` 修（會連帶更新 lockfile 內其他套件）。 → 已跑 `npm audit fix`，只動到 lockfile。
 - [ ] `og:image` 是相對路徑，社群分享預覽抓不到圖。改絕對網址需要決定正式站網址放哪裡。
 - [x] `actions/checkout`、`actions/setup-node` 升到 v7（Node 24）。
@@ -18,7 +18,7 @@
 - [ ] `deploy` job 重新 build 一次，沒有沿用 `check` job 的產出。
 - [x] `ci.yml` 沒有 `concurrency`：連續兩次 push master 時，較早的部署可能晚完成而蓋掉較新的內容。 → 加上 workflow 層級的 `concurrency`，同分支的新 run 會取消舊的。
 - [x] chunk 載入失敗時只會自動重新載入一次；持續失敗（離線、檔案真的壞掉）仍是整頁空白，沒有錯誤邊界。 → 加上 `ErrorBoundary`，持續失敗時顯示訊息與重新載入按鈕。
-- [x] react-router 6.30 在開發模式會印兩則 v7 future flag 警告（production 不會）。 → `HashRouter` 開啟兩個 future flag。
+- [x] react-router 6.30 在開發模式會印兩則 v7 future flag 警告（production 不會）。 → 升到 v8 後這兩個行為已是預設，不再需要 flag。
 - [ ] 沒有自訂網域。
 - [x] `ToolsPage.module.css` 的 `.col2` / `.col6` / `.col4` 是舊命名。 → 改名為 `.colKey` / `.colValue` / `.colStatus`。
 - [ ] `public/home_icon.jpg` 同時當 favicon、apple-touch-icon 與 manifest 圖示，沒有各尺寸的版本。

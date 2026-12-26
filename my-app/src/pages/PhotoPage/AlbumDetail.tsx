@@ -5,7 +5,7 @@ import {
   useParams,
   useSearchParams,
   Navigate,
-} from 'react-router-dom';
+} from 'react-router';
 import { findAlbumById } from '../../data/photos';
 import { MasonryGrid } from './MasonryGrid';
 import { Lightbox } from './Lightbox';

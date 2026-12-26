@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import type { ToolEntry } from '../../types';
 import styles from './ToolsPage.module.css';
 

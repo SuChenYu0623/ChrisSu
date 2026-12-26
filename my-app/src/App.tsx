@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { HashRouter, Routes, Route, Navigate } from 'react-router';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NavigationBar } from './components/NavigationBar';
 import { navItems } from './data/nav';
@@ -12,7 +12,7 @@ const PhotoPage = lazy(() => import('./pages/PhotoPage'));
 
 export default function App() {
   return (
-    <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+    <HashRouter>
       <NavigationBar items={navItems} />
       <div className="App-content">
         <ErrorBoundary>

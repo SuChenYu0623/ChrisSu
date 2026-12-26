@@ -1,4 +1,4 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router';
 import { findCategory } from '../../data/projects';
 import { ProjectList } from './ProjectList';
 import styles from './ProjectsPage.module.css';
