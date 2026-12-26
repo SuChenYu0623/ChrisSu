@@ -19,10 +19,6 @@
   background: var(--app-bg-subtle);
   border-bottom: 1px solid var(--app-border);
 }
-/* 工具頁的複製是主要操作，不像 code block 上要淡化 */
-.header button {
-  opacity: 1;
-}
 .label {
   font-size: 13px;
   font-weight: 600;
@@ -38,6 +34,7 @@
   font-size: 14px;
   line-height: 1.5;
   border: 0;
+  border-radius: 0;
   resize: none;
   overflow-y: auto;
   box-sizing: border-box;
