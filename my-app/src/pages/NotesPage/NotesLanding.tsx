@@ -21,6 +21,9 @@ export function NotesLanding() {
                 <li key={n.slug}>{n.title}</li>
               ))}
             </ul>
+            {cat.notes.length > 5 && (
+              <div className={styles.cardMore}>還有 {cat.notes.length - 5} 篇 →</div>
+            )}
           </Link>
         ))}
       </div>
