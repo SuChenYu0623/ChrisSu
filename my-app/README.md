@@ -38,28 +38,32 @@ npm run dev
 ```
 src/
   main.tsx                 # Vite 入口
-  App.tsx                  # HashRouter + routes（四個頁面延遲載入）
+  App.tsx                  # HashRouter + routes（五個頁面延遲載入）
   vite-env.d.ts
-  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton）
-  data/                    # 集中所有硬編碼資料（profile / notes / tools / photos / nav）
-                           # notes.test.ts、profile.test.ts 檢查索引、md 檔與格式規範是否一致
+  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton /
+                           # MarkdownArticle / CodeBlock / TableOfContents）
+  data/                    # 集中所有硬編碼資料（profile / projects / notes / tools / photos / nav）
+                           # *.test.ts 檢查索引、md 檔、站內連結與格式規範是否一致
   hooks/                   # 共用 hook（useTheme）
   lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / shiki）
   types/                   # 共用型別
   styles/globals.css       # CSS variables + reset + 全域樣式
   pages/
     IntroductionPage/      # Hero / About（含經歷時間軸）/ Skills / Projects / ProjectCard
+    ProjectsPage/          # 全部專案 / 單一大類 / 專案頁（固定樣板）
+                           # projects/<大類>/<slug>.md 是專案頁內文
     NotesPage/             # Sidebar + Note（用 useParams + Vite ?raw markdown import）
-                           # notes/work/ 是案例文章，notes/cheatsheet/ 是指令速查
+                           # notes/work/ 是主軸總覽，notes/cheatsheet/ 是指令速查
     ToolsPage/             # cookie-diff / duplication-check 兩個工具
     PhotoPage/             # PhotoLanding / AlbumDetail / MasonryGrid / Lightbox
 ```
 
 ## 內容更新
 
-寫任何內容前先讀 [`docs/content-guide.md`](../docs/content-guide.md)：首頁是簡歷式的一句話加一個數字，筆記一篇講一個題目並照固定結構；公開內容的規則（不寫客戶名稱、內部代號等）也在裡面。
+寫任何內容前先讀 [`docs/content-guide.md`](../docs/content-guide.md)：首頁是簡歷式的一句話加一個數字，專案頁一頁講一個專案並照固定樣板，筆記一篇講一個題目；公開內容的規則（不寫客戶名稱、內部代號等）也在裡面。
 
-- 定位、經歷、Skills、Projects 卡片：`src/data/profile.ts`
+- 定位、經歷、Skills、不屬於大類的作品卡片：`src/data/profile.ts`
+- 專案：在 `src/data/projects.ts` 加一筆索引，並新增 `src/pages/ProjectsPage/projects/<大類>/<slug>.md`（兩邊不一致或不照樣板時 `npm test` 會失敗）
 - 筆記分類與檔案：`src/data/notes.ts` + `src/pages/NotesPage/notes/`（兩邊不一致時 `npm test` 會失敗）
 - 工具清單：`src/data/tools.ts`
 - 相簿：`src/data/photos.ts`
