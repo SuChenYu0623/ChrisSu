@@ -230,27 +230,33 @@
   font-size: 12px;
   letter-spacing: 0.05em;
 }
-.table td {
-  word-break: break-all;
-}
 .error {
   margin: 0;
   font-size: 14px;
-  color: var(--app-accent);
+  color: var(--app-danger);
+}
+.status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--app-fg-soft);
 }
 .empty {
   margin: 0;
   font-size: 14px;
   color: var(--app-fg-muted);
 }
-.col2 {
-  width: 15%;
+/* 值可能是很長的 token，任意位置都能斷行；key 與狀態只在放不下時才斷 */
+.colKey {
+  width: 20%;
+  overflow-wrap: anywhere;
 }
-.col6 {
-  width: 30%;
+.colValue {
+  width: 35%;
+  word-break: break-all;
 }
-.col4 {
-  width: 25%;
+.colStatus {
+  width: 10%;
+  white-space: nowrap;
 }
 
 @media (max-width: 1024px) {

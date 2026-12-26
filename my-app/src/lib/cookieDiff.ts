@@ -9,18 +9,22 @@ export type CookieDiffRow = {
   status: CookieDiffStatus;
 };
 
-/** key 重複時以後出現的值為準，順序維持第一次出現的位置 */
+/**
+ * 接受三種貼上的格式：分號分隔、每行一筆、DevTools 表格（Tab 分隔，取前兩欄）；
+ * 開頭的 `Cookie:` 標頭名稱會去掉。
+ * key 重複時以後出現的值為準，順序維持第一次出現的位置；沒有 key 的項目略過。
+ */
 export function parseCookies(input: string): CookiePair[] {
   const cookies = new Map<string, string>();
-  for (const part of input.split(';')) {
+  for (const part of input.replace(/^\s*cookie:/i, '').split(/[;\n]/)) {
     const item = part.trim();
     if (!item) continue;
-    const idx = item.indexOf('=');
-    if (idx === -1) {
-      cookies.set(item, '');
-    } else {
-      cookies.set(item.slice(0, idx).trim(), item.slice(idx + 1).trim());
-    }
+    const sep = item.includes('\t') ? '\t' : '=';
+    const idx = item.indexOf(sep);
+    const key = (idx === -1 ? item : item.slice(0, idx)).trim();
+    if (!key) continue;
+    const rest = idx === -1 ? '' : item.slice(idx + 1);
+    cookies.set(key, (sep === '\t' ? rest.split('\t')[0] : rest).trim());
   }
   return [...cookies];
 }
