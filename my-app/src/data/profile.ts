@@ -112,34 +112,8 @@ export const profile: Profile = {
   githubUrl: 'https://github.com/SuChenYu0623',
 };
 
-export const projects: Project[] = [
-  {
-    title: 'AI 應用',
-    description: 'LLM 事件告警、合規素材生成，以及用 Claude Code 建立的無人值守查證流程。',
-    tags: ['LLM', 'Agentic', 'Claude Code'],
-    notePath: '/notes/work/ai-applications',
-  },
-  {
-    title: '數據工程',
-    description: '把 36 個格式各異的政府資料源整理成可溯源、可重跑的資料管線，從建模、回補到對外查詢。',
-    tags: ['ETL', 'PostgreSQL', 'Elasticsearch'],
-    notePath: '/notes/work/data-engineering',
-  },
-  {
-    title: '資料擷取',
-    description:
-      '從 600～700 個電商站的 Chrome Extension 收錄，到高防護平台的分層擷取、排程併發與穩定性。',
-    tags: ['Crawler', 'Chrome Extension', 'Playwright'],
-    notePath: '/notes/work/data-acquisition',
-  },
-  {
-    title: 'NBA Fantasy 資料倉儲',
-    description:
-      '個人專案。raw、staging、mart 三層的 PostgreSQL 資料倉儲，以 dbt 建模、每日排程更新。',
-    tags: ['dbt', 'PostgreSQL', 'Python'],
-    notePath: '/notes/work/nba-fantasy-warehouse',
-    githubUrl: 'https://github.com/SuChenYu0623/nba-fantasy-analysis',
-  },
+// 三大類的卡片來自 data/projects.ts，這裡只放不屬於任何大類的作品
+export const otherProjects: Project[] = [
   {
     title: '這個網站',
     description: '以 spec 驅動流程與 Claude Code 開發，設計文件與計畫都在 repo 裡。',

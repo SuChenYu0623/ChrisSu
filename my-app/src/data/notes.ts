@@ -12,11 +12,6 @@ export const noteCategories: NoteCategory[] = [
         title: '資料擷取與高防護網站',
         sidebarLabel: '資料擷取',
       },
-      {
-        slug: 'nba-fantasy-warehouse',
-        title: 'NBA Fantasy 資料倉儲',
-        sidebarLabel: 'NBA Fantasy',
-      },
     ],
   },
   {

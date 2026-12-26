@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Heading } from '../../lib/extractHeadings';
+import type { Heading } from '../lib/extractHeadings';
 import styles from './TableOfContents.module.css';
 
 type Props = { headings: Heading[] };

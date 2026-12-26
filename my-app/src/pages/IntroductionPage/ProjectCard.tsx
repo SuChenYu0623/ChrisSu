@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import type { Project } from '../../types';
 import styles from './IntroductionPage.module.css';
 
@@ -8,16 +7,7 @@ export function ProjectCard({ project }: Props) {
   return (
     <article className={styles.projectCard}>
       <div className={styles.projectMain}>
-        <h3 className={styles.projectTitle}>
-          {project.notePath ? (
-            <Link to={project.notePath} className={styles.projectTitleLink}>
-              {project.title}
-              <span aria-hidden> →</span>
-            </Link>
-          ) : (
-            project.title
-          )}
-        </h3>
+        <h3 className={styles.projectTitle}>{project.title}</h3>
         <p className={styles.projectTags}>{project.tags.join(' · ')}</p>
         <p className={styles.projectDescription}>{project.description}</p>
       </div>

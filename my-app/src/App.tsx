@@ -4,6 +4,7 @@ import { NavigationBar } from './components/NavigationBar';
 import { navItems } from './data/nav';
 
 const IntroductionPage = lazy(() => import('./pages/IntroductionPage'));
+const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const NotesPage = lazy(() => import('./pages/NotesPage'));
 const ToolsPage = lazy(() => import('./pages/ToolsPage'));
 const PhotoPage = lazy(() => import('./pages/PhotoPage'));
@@ -17,6 +18,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Navigate to="/introduction" replace />} />
             <Route path="/introduction" element={<IntroductionPage />} />
+            <Route path="/projects/*" element={<ProjectsPage />} />
             <Route path="/notes/*" element={<NotesPage />} />
             <Route path="/tools/*" element={<ToolsPage />} />
             <Route path="/photos/*" element={<PhotoPage />} />

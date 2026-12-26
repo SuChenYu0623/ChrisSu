@@ -254,6 +254,27 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+.projectsHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.projectsAll {
+  font-size: 13px;
+  color: var(--app-fg-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.projectsAll:hover,
+.projectsAll:focus-visible {
+  color: var(--app-accent);
+}
+.projectCount {
+  font-size: 12px;
+  color: var(--app-fg-muted);
+  margin: 8px 0 0;
+}
 .projectsSubLabel {
   font-size: 13px;
   font-weight: 600;

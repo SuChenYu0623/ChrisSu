@@ -78,4 +78,4 @@
 ## 相關
 
 - [資料擷取與高防護網站](#/notes/work/data-acquisition)
-- [NBA Fantasy 資料倉儲](#/notes/work/nba-fantasy-warehouse)：raw、staging、mart 三層與 dbt 的個人專案
+- [NBA Fantasy 資料倉儲](#/projects/data-engineering/nba-fantasy-warehouse)：raw、staging、mart 三層與 dbt 的個人專案
