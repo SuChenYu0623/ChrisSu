@@ -34,4 +34,33 @@ describe('extractHeadings', () => {
     const md = '## A\n## A';
     expect(extractHeadings(md)).toEqual(extractHeadings(md));
   });
+  it('目錄文字去掉行內格式的符號', () => {
+    const md = '## 用 `git rebase` 整理\n## **重點**與*補充*\n## 見[文件](https://a.b/c)';
+    expect(extractHeadings(md).map((h) => h.text)).toEqual([
+      '用 git rebase 整理',
+      '重點與補充',
+      '見文件',
+    ]);
+  });
+  it('snake_case 的底線不會被當成斜體去掉', () => {
+    expect(extractHeadings('## user_id 與 order_id')[0].text).toBe('user_id 與 order_id');
+  });
+  it('結尾的關閉井號不算標題文字', () => {
+    expect(extractHeadings('## Title ##')[0]).toMatchObject({ id: 'title', text: 'Title' });
+  });
+  it('標題只有符號時仍有可用的 id', () => {
+    const headings = extractHeadings('## ???\n## !!!');
+    expect(headings.map((h) => h.id)).toEqual(['section-1', 'section-2']);
+  });
+  it('HTML 區塊裡的 ## 不算標題，空行之後恢復', () => {
+    const md = '<details>\n## 裡面\n</details>\n\n## 外面';
+    expect(extractHeadings(md).map((h) => h.text)).toEqual(['外面']);
+  });
+  it('HTML 註解裡的 ## 不算標題', () => {
+    const md = '<!--\n## 註解\n-->\n## 正文';
+    expect(extractHeadings(md).map((h) => h.text)).toEqual(['正文']);
+  });
+  it('段落裡以行內標籤開頭的行不會吃掉後面的標題', () => {
+    expect(extractHeadings('文字\n<b>粗體</b> 接著\n## A').map((h) => h.text)).toEqual(['A']);
+  });
 });

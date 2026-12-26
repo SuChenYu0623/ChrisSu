@@ -40,7 +40,7 @@ src/
   main.tsx                 # Vite 入口
   App.tsx                  # HashRouter + routes（五個頁面延遲載入）
   vite-env.d.ts
-  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton /
+  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton / ErrorBoundary /
                            # MarkdownArticle / CodeBlock / TableOfContents）
   data/                    # 集中所有硬編碼資料（profile / projects / notes / tools / photos / nav）
                            # *.test.ts 檢查索引、md 檔、站內連結與格式規範是否一致

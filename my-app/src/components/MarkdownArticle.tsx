@@ -25,14 +25,23 @@ export function MarkdownArticle({ text, headings, header, footer }: Props) {
       <Markdown
         remarkPlugins={[remarkGfm]}
         components={{
+          // h2、h3 的 tabIndex 讓目錄點擊後能把焦點移過去
           h1: ({ children }) => <h1 className={styles.h1}>{children}</h1>,
           h2: ({ node, children }) => (
-            <h2 id={idByLine.get(node?.position?.start.line ?? 0)} className={styles.h2}>
+            <h2
+              id={idByLine.get(node?.position?.start.line ?? 0)}
+              className={styles.h2}
+              tabIndex={-1}
+            >
               {children}
             </h2>
           ),
           h3: ({ node, children }) => (
-            <h3 id={idByLine.get(node?.position?.start.line ?? 0)} className={styles.h3}>
+            <h3
+              id={idByLine.get(node?.position?.start.line ?? 0)}
+              className={styles.h3}
+              tabIndex={-1}
+            >
               {children}
             </h3>
           ),
@@ -54,7 +63,7 @@ export function MarkdownArticle({ text, headings, header, footer }: Props) {
               return <pre>{children}</pre>;
             }
             const { className, children: code } = children.props;
-            const lang = /language-(\w+)/.exec(className ?? '')?.[1] ?? 'text';
+            const lang = /language-(\S+)/.exec(className ?? '')?.[1] ?? 'text';
             return <CodeBlock lang={lang} code={String(code).replace(/\n$/, '')} />;
           },
           code: ({ children }) => <code className={styles.inlineCode}>{children}</code>,

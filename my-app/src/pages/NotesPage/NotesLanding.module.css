@@ -82,6 +82,11 @@
   padding: 2px 0;
   color: var(--app-fg-soft);
 }
+.cardMore {
+  margin-top: var(--space-2);
+  font-size: 13px;
+  color: var(--app-fg-muted);
+}
 .cardList li::before {
   content: '·';
   margin-right: 6px;

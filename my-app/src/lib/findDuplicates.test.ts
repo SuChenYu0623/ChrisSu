@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseArrayInput, splitDuplicates } from './findDuplicates';
+import { countWithoutKey, parseArrayInput, splitDuplicates } from './findDuplicates';
 
 describe('parseArrayInput', () => {
   it('接受標準 JSON', () => {
@@ -12,6 +12,9 @@ describe('parseArrayInput', () => {
   });
   it('無法解析時丟錯', () => {
     expect(() => parseArrayInput('not json')).toThrow();
+  });
+  it('空字串丟錯', () => {
+    expect(() => parseArrayInput('')).toThrow();
   });
   it('不是陣列時丟「輸入必須是陣列」', () => {
     expect(() => parseArrayInput('{a:1}')).toThrow('輸入必須是陣列');
@@ -59,5 +62,49 @@ describe('splitDuplicates', () => {
   });
   it('key 為空字串等同不指定', () => {
     expect(splitDuplicates([1, 1], '')).toEqual({ repeated: [1], unique: [1] });
+  });
+  it('物件的 key 順序不同仍視為重複', () => {
+    expect(
+      splitDuplicates([
+        { a: 1, b: { x: 1, y: 2 } },
+        { b: { y: 2, x: 1 }, a: 1 },
+      ]).repeated,
+    ).toEqual([{ b: { y: 2, x: 1 }, a: 1 }]);
+  });
+  it('NaN、Infinity 與 null 彼此不算重複', () => {
+    expect(splitDuplicates([NaN, Infinity, -Infinity, null]).repeated).toEqual([]);
+    expect(splitDuplicates([NaN, NaN]).repeated).toEqual([NaN]);
+  });
+  it('陣列的順序不同不算重複', () => {
+    expect(
+      splitDuplicates([
+        [1, 2],
+        [2, 1],
+      ]).repeated,
+    ).toEqual([]);
+  });
+  it('key 可以用點號指定巢狀欄位', () => {
+    const items = [{ a: { id: 1 } }, { a: { id: 1 } }, { a: { id: 2 } }, { a: 5 }];
+    expect(splitDuplicates(items, 'a.id')).toEqual({
+      repeated: [items[1]],
+      unique: [items[0], items[2], items[3]],
+    });
+  });
+  it('項目本身有含點號的 key 時優先用它', () => {
+    const items = [
+      { 'a.id': 1, a: { id: 9 } },
+      { 'a.id': 1, a: { id: 8 } },
+    ];
+    expect(splitDuplicates(items, 'a.id').repeated).toEqual([items[1]]);
+  });
+});
+
+describe('countWithoutKey', () => {
+  it('回傳沒有該 key 的項目數', () => {
+    expect(countWithoutKey([null, 5, { x: 1 }, { id: 1 }, { a: { id: 1 } }], 'id')).toBe(4);
+    expect(countWithoutKey([{ a: { id: 1 } }, { a: 5 }], 'a.id')).toBe(1);
+  });
+  it('沒有指定 key 時為 0', () => {
+    expect(countWithoutKey([1, 2], '')).toBe(0);
   });
 });

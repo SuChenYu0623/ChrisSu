@@ -19,7 +19,23 @@
   color: var(--app-fg);
   opacity: 1;
 }
+.button:disabled {
+  cursor: not-allowed;
+}
+.button:disabled:hover {
+  color: var(--app-fg-muted);
+}
+.prominent {
+  opacity: 1;
+}
+.prominent:disabled {
+  opacity: 0.4;
+}
 .copied {
   color: var(--app-accent);
+  opacity: 1;
+}
+.failed {
+  color: var(--app-danger);
   opacity: 1;
 }

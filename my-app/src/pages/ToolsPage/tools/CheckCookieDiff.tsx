@@ -43,7 +43,10 @@ export function CheckCookieDiff() {
               name="before"
               value={before}
               placeholder={PLACEHOLDER}
-              onChange={(e) => setBefore(e.target.value)}
+              onChange={(e) => {
+                setBefore(e.target.value);
+                setRows(null);
+              }}
             />
           </div>
           <div className={styles.cell}>
@@ -52,7 +55,10 @@ export function CheckCookieDiff() {
               name="after"
               value={after}
               placeholder={PLACEHOLDER}
-              onChange={(e) => setAfter(e.target.value)}
+              onChange={(e) => {
+                setAfter(e.target.value);
+                setRows(null);
+              }}
             />
           </div>
         </div>
@@ -61,24 +67,26 @@ export function CheckCookieDiff() {
             檢查
           </button>
         </div>
-        {rows?.length === 0 && <p className={styles.empty}>兩組 cookie 相同</p>}
+        <p className={styles.status} aria-live="polite">
+          {rows && (rows.length === 0 ? '兩組 cookie 相同' : `有 ${rows.length} 個 cookie 不同`)}
+        </p>
         {rows && rows.length > 0 && (
           <table className={styles.table}>
             <thead>
               <tr>
-                <th className={styles.col2}>Cookie</th>
-                <th className={styles.col6}>原本的值</th>
-                <th className={styles.col6}>新的值</th>
-                <th className={styles.col4}>狀態</th>
+                <th className={styles.colKey}>Cookie</th>
+                <th className={styles.colValue}>原本的值</th>
+                <th className={styles.colValue}>新的值</th>
+                <th className={styles.colStatus}>狀態</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.key}>
-                  <td className={styles.col2}>{row.key}</td>
-                  <td className={styles.col6}>{row.before}</td>
-                  <td className={styles.col6}>{row.after}</td>
-                  <td className={styles.col4}>{STATUS_LABEL[row.status]}</td>
+                  <td className={styles.colKey}>{row.key}</td>
+                  <td className={styles.colValue}>{row.before}</td>
+                  <td className={styles.colValue}>{row.after}</td>
+                  <td className={styles.colStatus}>{STATUS_LABEL[row.status]}</td>
                 </tr>
               ))}
             </tbody>

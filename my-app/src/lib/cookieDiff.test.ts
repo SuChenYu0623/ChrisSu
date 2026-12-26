@@ -30,6 +30,28 @@ describe('parseCookies', () => {
       ['b', '2'],
     ]);
   });
+  it('沒有 key 的項目（=abc）略過', () => {
+    expect(parseCookies('=abc; a=1')).toEqual([['a', '1']]);
+  });
+  it('以換行分隔也能切分', () => {
+    expect(parseCookies('a=1\nb=2\r\nc=3')).toEqual([
+      ['a', '1'],
+      ['b', '2'],
+      ['c', '3'],
+    ]);
+  });
+  it('去掉開頭的 Cookie: 標頭名稱', () => {
+    expect(parseCookies('Cookie: a=1; b=2')).toEqual([
+      ['a', '1'],
+      ['b', '2'],
+    ]);
+  });
+  it('DevTools 表格複製的格式取前兩欄', () => {
+    expect(parseCookies('sid\tabc\t.a.com\t/\nlang\tzh\t.a.com\t/')).toEqual([
+      ['sid', 'abc'],
+      ['lang', 'zh'],
+    ]);
+  });
   it('空字串回傳空陣列', () => {
     expect(parseCookies('   ')).toEqual([]);
   });

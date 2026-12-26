@@ -20,7 +20,7 @@ export function TextArea({ label, name, value, placeholder, readOnly, onChange }
         <label className={styles.label} htmlFor={id}>
           {label}
         </label>
-        <CopyButton text={value} />
+        <CopyButton text={value} label={`複製${label}`} prominent />
       </div>
       <textarea
         id={id}
