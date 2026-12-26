@@ -43,7 +43,17 @@ export const projectCategories: ProjectCategory[] = [
       '從 600～700 個電商站的 Chrome Extension 收錄，到高防護平台的分層擷取、排程併發與穩定性。',
     tags: ['Crawler', 'Chrome Extension', 'Playwright'],
     overviewNotePath: '/notes/work/data-acquisition',
-    projects: [],
+    projects: [
+      {
+        slug: 'short-video-platform',
+        title: '短影音平台收錄系統',
+        summary:
+          'TikTok 影片、留言、頻道與搜尋的收錄系統：佇列 worker 加瀏覽器池，失敗可分類、可統計、可重放。',
+        tags: ['Python', 'Playwright', 'Redis', 'FastAPI'],
+        source: 'company',
+        period: '2025–2026',
+      },
+    ],
   },
 ];
 
