@@ -11,13 +11,16 @@
   font-weight: 700;
   line-height: 1.25;
   margin: var(--space-3) 0 var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--app-border);
 }
 /* 捲動到標題時避開固定的導覽列 */
 .h2,
 .h3 {
   scroll-margin-top: 80px;
+}
+/* 焦點是目錄點擊後由程式移過來的，用鍵盤操作時才顯示外框 */
+.h2:focus:not(:focus-visible),
+.h3:focus:not(:focus-visible) {
+  outline: none;
 }
 .h2 {
   font-size: 24px;
