@@ -53,3 +53,17 @@ textarea:focus {
   width: 100%;
   min-height: calc(100vh - 64px);
 }
+.App-error {
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  color: var(--app-fg-soft);
+}
+.App-error button {
+  margin-top: var(--space-3);
+  padding: 8px 16px;
+  color: var(--app-accent-fg);
+  background: var(--app-accent);
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
