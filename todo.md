@@ -35,9 +35,9 @@
 - [ ] Photos 只有 1 本相簿 6 張。
 - [ ] 首頁的「4 年 5 個月」是靜態文字（Hero 說明與 About 卡片各一處），要手動更新。
 - [ ] 待寫的專案頁（照 `docs/content-guide.md` 的專案頁樣板，每個大類一批）：
-  - AI 應用：Agent 批次查證流程、企業盡調平台：名片辨識與 LLM 報告、自動探索網站並產出爬蟲的 Claude skill、新聞圖片描述模型（個人）
-  - 數據工程：企業盡調資料管線、KOL 跨平台帳號關聯與每日指標
-  - 資料擷取：地圖評論收錄與星等月報、企業與政府公開資料爬蟲群、App 商店評論收錄、求職網站收錄、電商數據收錄（前公司）、以 Chrome Extension 當 worker 的新聞爬蟲（個人）
+  - AI 應用：自動探索網站並產出爬蟲的 Claude skill、新聞圖片描述模型（個人）
+  - 數據工程：KOL 跨平台帳號關聯與每日指標
+  - 資料擷取：App 商店評論收錄、求職網站收錄、電商數據收錄（前公司）、以 Chrome Extension 當 worker 的新聞爬蟲（個人）
 - [ ] 某個大類的專案頁都寫完後，移除該大類的總覽筆記與 `projects.ts` 的 `overviewNotePath`。
 - [ ] 專案清單仍要維護 `data/projects.ts` 和 `.md` 兩處（漏掉會被 `projects.test.ts` 擋下）。
 - [ ] About 頭像是貓圖，以履歷用途辨識度低。

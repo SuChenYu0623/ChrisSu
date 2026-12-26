@@ -24,6 +24,24 @@ export const projectCategories: ProjectCategory[] = [
         source: 'company',
         period: '2026',
       },
+      {
+        slug: 'due-diligence-ai',
+        title: '企業盡調平台的名片辨識與報告',
+        summary:
+          '名片照片經角點校正、OCR 與 LLM 抽成欄位；風險判定與數字交給程式，LLM 只負責讀與寫。',
+        tags: ['Python', 'FastAPI', 'ONNX', 'Gemini'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'agent-batch-verification',
+        title: 'Agent 批次查證流程',
+        summary:
+          '給一批實體與查證題目，由 Claude Code skill 驅動瀏覽器逐題查證，每個欄位都能回到當時的原文。',
+        tags: ['Claude Code', 'Python', 'pytest', 'PostgreSQL'],
+        source: 'company',
+        period: '2026',
+      },
     ],
   },
   {
@@ -50,6 +68,15 @@ export const projectCategories: ProjectCategory[] = [
         summary:
           '每小時檢查各來源有沒有寫入的監控與 dashboard，加上收錄延遲與關鍵字涵蓋率的量測工具。',
         tags: ['Python', 'Elasticsearch', 'FastAPI', 'Airflow'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'due-diligence-data-pipeline',
+        title: '企業盡調資料管線',
+        summary:
+          '把二十多個公開資料來源整理進同一個 PostgreSQL：以統一編號關聯、保守回填，分層只做到必要的程度。',
+        tags: ['PostgreSQL', 'SQL', 'Python'],
         source: 'company',
         period: '2026',
       },
@@ -98,6 +125,24 @@ export const projectCategories: ProjectCategory[] = [
         source: 'personal',
         period: '2026',
         githubUrl: 'https://github.com/SuChenYu0623/crawl-personnel',
+      },
+      {
+        slug: 'map-reviews-and-ratings',
+        title: '地圖評論收錄與星等月報',
+        summary:
+          'Google Maps 商家評論的每日收錄與門市星等月報：一輪兩萬多個地點，從十小時跑不完修到約七十分鐘。',
+        tags: ['Python', 'asyncio', 'Redis', 'RabbitMQ'],
+        source: 'company',
+        period: '2026',
+      },
+      {
+        slug: 'public-records-crawlers',
+        title: '企業與政府公開資料爬蟲群',
+        summary:
+          '公司登記、財報、裁罰、新聞稿與法規的一組爬蟲；每個來源都要有能和官網對得上的筆數。',
+        tags: ['Python', 'PostgreSQL', 'Airflow', 'Docker'],
+        source: 'company',
+        period: '2026',
       },
     ],
   },
