@@ -45,7 +45,7 @@ src/
   data/                    # 集中所有硬編碼資料（profile / projects / notes / tools / photos / nav）
                            # *.test.ts 檢查索引、md 檔、站內連結與格式規範是否一致
   hooks/                   # 共用 hook（useTheme）
-  lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / shiki）
+  lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / noteSearch / shiki）
   types/                   # 共用型別
   styles/globals.css       # CSS variables + reset + 全域樣式
   pages/
