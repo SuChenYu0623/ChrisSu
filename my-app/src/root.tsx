@@ -13,11 +13,11 @@ import './styles/tokens.css';
 const ICON = `${import.meta.env.BASE_URL}home_icon.jpg`;
 
 // 要在畫面出現前執行的兩件事，所以放成 <head> 的行內 script：
-// 1. 舊的 #/… 連結轉到新網址
+// 1. 舊的 #/… 連結轉到新網址（站已經開著時貼上舊連結只會觸發 hashchange，所以也要聽）
 // 2. 設好主題，避免深色模式先閃一下淺色
-const HEAD_SCRIPT = `(function(){var p=(${legacyHashToPath.toString()})(location.hash);if(p!==null){location.replace(${JSON.stringify(
+const HEAD_SCRIPT = `(function(){function go(){var p=(${legacyHashToPath.toString()})(location.hash);if(p===null)return false;location.replace(${JSON.stringify(
   import.meta.env.BASE_URL,
-)}+p);return}(${initTheme.toString()})()})()`;
+)}+p);return true}if(go())return;addEventListener('hashchange',go);(${initTheme.toString()})()})()`;
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
