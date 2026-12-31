@@ -1,4 +1,4 @@
-import type { NoteCategory } from '../types';
+import type { NoteCategory, NoteEntry } from '../types';
 
 export const noteCategories: NoteCategory[] = [
   {
@@ -23,3 +23,12 @@ export const noteCategories: NoteCategory[] = [
     ],
   },
 ];
+
+export function findNote(
+  categoryKey: string | undefined,
+  slug: string | undefined,
+): { category: NoteCategory; note: NoteEntry } | undefined {
+  const category = noteCategories.find((c) => c.key === categoryKey);
+  const note = category?.notes.find((n) => n.slug === slug);
+  return category && note ? { category, note } : undefined;
+}

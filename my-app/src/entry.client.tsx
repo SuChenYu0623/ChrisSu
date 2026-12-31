@@ -1,8 +1,6 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
-import './styles/globals.css';
-import './styles/tokens.css';
+import { StrictMode, startTransition } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { HydratedRouter } from 'react-router/dom';
 
 // 部署後舊分頁會抓不到舊 hash 的 chunk：重新載入一次拿新版。
 // 10 秒內只重載一次，避免 chunk 真的壞掉時無限重載。
@@ -14,8 +12,11 @@ window.addEventListener('vite:preloadError', () => {
   window.location.reload();
 });
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+startTransition(() => {
+  hydrateRoot(
+    document,
+    <StrictMode>
+      <HydratedRouter />
+    </StrictMode>,
+  );
+});

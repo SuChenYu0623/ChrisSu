@@ -20,7 +20,7 @@ export function NavigationBar({ items }: NavigationBarProps) {
   return (
     <nav className={styles.bar} data-drawer-open={drawerOpen}>
       <div className={styles.inner}>
-        <Link to="/introduction" className={styles.logo} onClick={closeDrawer}>
+        <Link to="/" className={styles.logo} onClick={closeDrawer}>
           <span className={styles.logoDot} aria-hidden />
           Chris Su
         </Link>

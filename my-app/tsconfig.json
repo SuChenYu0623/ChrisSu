@@ -16,8 +16,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "allowJs": false,
-    "esModuleInterop": true
+    "esModuleInterop": true,
+    "rootDirs": [".", "./.react-router/types"],
+    "types": ["node", "vite/client"]
   },
-  "include": ["src"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": ["src", "scripts", "*.config.ts", ".react-router/types/**/*"]
 }

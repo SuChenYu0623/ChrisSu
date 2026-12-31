@@ -4,9 +4,10 @@ import {
   useNavigate,
   useParams,
   useSearchParams,
-  Navigate,
 } from 'react-router';
+import { NotFound } from '../../components/NotFound';
 import { findAlbumById } from '../../data/photos';
+import { useHydrated } from '../../hooks/useHydrated';
 import { MasonryGrid } from './MasonryGrid';
 import { Lightbox } from './Lightbox';
 import styles from './AlbumDetail.module.css';
@@ -16,14 +17,18 @@ export function AlbumDetail() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
+  // 預先渲染的 HTML 沒有 query string，Lightbox 等瀏覽器接手後才依網址開啟
+  const hydrated = useHydrated();
   const album = albumId ? findAlbumById(albumId) : undefined;
 
-  if (!album) return <Navigate to="/photos" replace />;
+  if (!album) return <NotFound what="相簿" to="/photos" label="回相簿總覽" />;
 
   const photoParam = searchParams.get('photo');
   const parsed = photoParam !== null ? Number(photoParam) : NaN;
   const lightboxIndex =
-    Number.isInteger(parsed) && parsed >= 0 && parsed < album.photos.length ? parsed : null;
+    hydrated && Number.isInteger(parsed) && parsed >= 0 && parsed < album.photos.length
+      ? parsed
+      : null;
 
   // 開啟時多一筆瀏覽紀錄，按上一頁就會關閉；切換照片只取代目前這一筆
   const openedHere = (location.state as { lightbox?: boolean } | null)?.lightbox === true;

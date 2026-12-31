@@ -1,9 +1,6 @@
 import { useState } from 'react';
-import { Routes, Route } from 'react-router';
+import { Outlet } from 'react-router';
 import { Sidebar } from './Sidebar';
-import { Note } from './Note';
-import { NotesLanding } from './NotesLanding';
-import { CategoryDetail } from './CategoryDetail';
 import { noteCategories } from '../../data/notes';
 import styles from './NotesPage.module.css';
 
@@ -42,11 +39,7 @@ export default function NotesPage() {
             <line x1="3" y1="18" x2="21" y2="18" />
           </svg>
         </button>
-        <Routes>
-          <Route index element={<NotesLanding />} />
-          <Route path=":category" element={<CategoryDetail />} />
-          <Route path=":category/:slug" element={<Note />} />
-        </Routes>
+        <Outlet />
       </main>
     </div>
   );

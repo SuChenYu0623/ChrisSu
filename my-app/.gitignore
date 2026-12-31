@@ -8,10 +8,10 @@
 # testing
 /coverage
 
-# build (CRA legacy)
+# build 產出
 /build
-# Vite
-/dist
+# React Router 產生的型別
+/.react-router
 # TypeScript incremental build info
 *.tsbuildinfo
 

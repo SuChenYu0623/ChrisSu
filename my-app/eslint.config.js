@@ -24,8 +24,17 @@ export default [
     rules: {
       ...tseslint.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      'react-refresh/only-export-components': 'warn',
+      // 路由模組除了元件，還會匯出 React Router 約定的這幾個名稱
+      'react-refresh/only-export-components': [
+        'warn',
+        { allowExportNames: ['loader', 'clientLoader', 'Layout', 'ErrorBoundary', 'HydrateFallback'] },
+      ],
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
+  },
+  {
+    // build 與 preview 用的腳本跑在 Node
+    files: ['scripts/**/*.{ts,mjs}'],
+    languageOptions: { globals: { ...globals.node } },
   },
 ];

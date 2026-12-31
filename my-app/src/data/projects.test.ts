@@ -122,12 +122,13 @@ describe.each(listed)('%s 照專案頁樣板', (path) => {
 
 describe('站內連結都指向存在的頁面', () => {
   const targets = new Set([
-    ...noteCategories.flatMap((c) => c.notes.map((n) => `#/notes/${c.key}/${n.slug}`)),
-    ...all.map(({ c, p }) => `#${projectPath(c.key, p.slug)}`),
-    ...projectCategories.map((c) => `#${projectPath(c.key)}`),
+    ...noteCategories.flatMap((c) => c.notes.map((n) => `/notes/${c.key}/${n.slug}`)),
+    ...all.map(({ c, p }) => projectPath(c.key, p.slug)),
+    ...projectCategories.map((c) => projectPath(c.key)),
   ]);
   test.each(Object.entries({ ...files, ...noteFiles }))('%s', (_path, md) => {
-    const links = [...md.matchAll(/\]\((#\/[^)]+)\)/g)].map((m) => m[1]);
+    // 站內連結寫成 /notes/…、/projects/…；舊的 #/… 寫法不能再出現
+    const links = [...md.matchAll(/\]\((#?\/[^)]+)\)/g)].map((m) => m[1]);
     expect(links.filter((l) => !targets.has(l))).toEqual([]);
   });
 });

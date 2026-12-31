@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
+import { NotFound } from '../../components/NotFound';
 import { noteCategories } from '../../data/notes';
 import styles from './NotesLanding.module.css';
 
@@ -6,7 +7,7 @@ export function CategoryDetail() {
   const { category } = useParams<{ category: string }>();
   const cat = noteCategories.find((c) => c.key === category);
 
-  if (!cat) return <Navigate to="/notes" replace />;
+  if (!cat) return <NotFound what="筆記分類" to="/notes" label="回筆記總覽" />;
 
   return (
     <article className={styles.landing}>

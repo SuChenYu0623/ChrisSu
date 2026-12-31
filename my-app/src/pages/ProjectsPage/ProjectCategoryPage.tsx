@@ -1,4 +1,5 @@
-import { Link, Navigate, useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
+import { NotFound } from '../../components/NotFound';
 import { findCategory } from '../../data/projects';
 import { ProjectList } from './ProjectList';
 import styles from './ProjectsPage.module.css';
@@ -7,7 +8,7 @@ export function ProjectCategoryPage() {
   const { category: key } = useParams<{ category: string }>();
   const category = findCategory(key);
 
-  if (!category) return <Navigate to="/projects" replace />;
+  if (!category) return <NotFound what="專案分類" to="/projects" label="回專案總覽" />;
 
   return (
     <div className={styles.listPage}>
