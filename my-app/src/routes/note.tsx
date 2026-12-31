@@ -9,16 +9,21 @@ const files = import.meta.glob<string>('../pages/NotesPage/notes/**/*.md', {
   import: 'default',
 });
 
-// build 時執行：把內文放進預先渲染的 HTML 與 .data 檔
+const fileFor = (params: { category: string; slug: string }) =>
+  files[`../pages/NotesPage/notes/${params.category}/${params.slug}.md`];
+
+// build 時執行：把內文放進預先渲染的 HTML。讀不到就讓 build 失敗，不產生空白頁
 export async function loader({ params }: Route.LoaderArgs) {
-  const load = files[`../pages/NotesPage/notes/${params.category}/${params.slug}.md`];
-  return { text: load ? await load() : '' };
+  const load = fileFor(params);
+  if (!load) throw new Error(`找不到筆記的內文：${params.category}/${params.slug}`);
+  return { text: await load() };
 }
 
-// 不存在的筆記沒有 .data 檔可抓，先用索引擋掉，交給頁面顯示找不到
-export async function clientLoader({ params, serverLoader }: Route.ClientLoaderArgs) {
-  if (!findNote(params.category, params.slug)) return { text: '' };
-  return serverLoader();
+// 站內切頁與上一頁時執行：自己讀內文，不抓 build 產生的 .data 檔。
+// GitHub Pages 會把網址轉成有結尾斜線的版本，React Router 對這種網址抓的是另一個檔名，會 404。
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+  const load = findNote(params.category, params.slug) && fileFor(params);
+  return { text: load ? await load() : '' };
 }
 
 export default function NoteRoute({ loaderData, params }: Route.ComponentProps) {

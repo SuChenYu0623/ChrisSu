@@ -3,9 +3,9 @@
 import { createReadStream, existsSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
+import { BASE } from '../site.config.ts';
 
 const ROOT = join(import.meta.dirname, '..', 'build', 'client');
-const BASE = process.env.PREVIEW_BASE ?? '/ChrisSu/';
 const PORT = Number(process.env.PORT ?? 4173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

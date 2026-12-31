@@ -48,45 +48,45 @@
 
 ### 任務 3：每頁的 head
 
-- [ ] `src/lib/noteDescription.ts`：`noteDescription(markdown, fallback): string`。先寫測試。
-- [ ] `src/components/PageMeta.tsx`：`{ title?, description?, path }`，輸出 title、description、og、canonical。
-- [ ] 各路由套用；`root.tsx` 不重複輸出 description 與 og。
+- [x] `src/lib/noteDescription.ts`：`noteDescription(markdown, fallback): string`。先寫測試。
+- [x] `src/components/PageMeta.tsx`：`{ title?, description?, path }`，輸出 title、description、og、canonical。
+- [x] 各路由套用；`root.tsx` 不重複輸出 description 與 og。
 
 ### 任務 4：主題
 
-- [ ] `<head>` 行內 script 先設 `data-theme`。
-- [ ] `useTheme` 改成掛載後同步，且不覆蓋已存的值。
-- [ ] 導覽列的主題按鈕第一次渲染與 HTML 一致。
+- [x] `<head>` 行內 script 先設 `data-theme`。
+- [x] `useTheme` 改成掛載後同步，且不覆蓋已存的值。
+- [x] 導覽列的主題按鈕第一次渲染與 HTML 一致。
 
 ### 任務 5：Lightbox 掛載後才開啟
 
-- [ ] `AlbumDetail` 掛載後才依 `?photo=` 顯示；調整 `AlbumDetail.test.tsx`。
+- [x] `AlbumDetail` 掛載後才依 `?photo=` 顯示；調整 `AlbumDetail.test.tsx`。
 
 ### 任務 6：站內連結
 
-- [ ] 6 處 markdown 連結改成 `/…`；`MarkdownArticle` 對 `/` 開頭用 `<Link>`。
-- [ ] `projects.test.ts` 的連結規則、`docs/content-guide.md`。
+- [x] 6 處 markdown 連結改成 `/…`；`MarkdownArticle` 對 `/` 開頭用 `<Link>`。
+- [x] `projects.test.ts` 的連結規則、`docs/content-guide.md`。
 
 ### 任務 7：舊連結轉址
 
-- [ ] `src/lib/legacyHash.ts`：`legacyHashToPath(hash): string | null`。先寫測試。
-- [ ] `<head>` 行內 script 使用同一份邏輯。
+- [x] `src/lib/legacyHash.ts`：`legacyHashToPath(hash): string | null`。先寫測試。
+- [x] `<head>` 行內 script 使用同一份邏輯。
 
 ### 任務 8：build 後處理、preview、CI
 
 - [x] `scripts/postbuild.mjs`：`404.html`、搬移、檢查、`sitemap.xml`、`robots.txt`。
 - [x] `npm run preview` 模擬 GitHub Pages。
-- [ ] `.env.example`；`ci.yml` 的 `publish_dir` 與 `VITE_SITE_ORIGIN`。
+- [x] `.env.example`；`ci.yml` 的 `publish_dir` 與 `VITE_SITE_ORIGIN`。
 
 ### 任務 9：測試與文件
 
-- [ ] `NavigationBar` 元件測試（目前項目）。
-- [ ] `my-app/README.md`、`todo.md`。
+- [x] `NavigationBar` 元件測試（目前項目）。
+- [x] `my-app/README.md`、`todo.md`。
 
 ### 任務 10：驗收與上線
 
-- [ ] 依 spec 的驗收清單在瀏覽器逐項確認。
-- [ ] 獨立審查者讀整個分支；修正 Critical 與 Important。
+- [x] 依 spec 的驗收清單在瀏覽器逐項確認。
+- [x] 獨立審查者讀整個分支；修正 Critical 與 Important。
 - [ ] push、開 PR、CI 通過後 merge、線上驗收。
 
 ## 決定紀錄
@@ -96,3 +96,20 @@
 - 移除 `tsconfig.node.json`，設定檔與腳本併入 `tsconfig.json`。原因：`sitePaths.ts` 同時被兩個專案引用會衝突，分兩份設定沒有好處。
 - 相簿 id 另外放在 `src/data/albumIds.ts`（spec 已預告），由 `sitePaths.test.ts` 檢查與 `photos.ts` 一致。
 - `preview` 用 `scripts/preview.mjs`（只用 Node 內建模組），`vite preview` 做不到 GitHub Pages 的 404 與結尾斜線規則。
+- 相簿頁與工具頁的 description 用各自資料裡的描述，不是 spec 寫的全站那句。原因：資料本來就有，比全站那句更準確。
+- 專案頁與筆記頁在瀏覽器端由 `clientLoader` 自己讀 markdown，不抓 build 產生的 `.data` 檔（最終審查抓到的問題）。原因：GitHub Pages 把網址轉成有結尾斜線的版本後，React Router 會去抓 `<路徑>/_.data`，build 只產生 `<路徑>.data`，按上一頁回到直接開啟的頁面時會 404 而顯示找不到。代價：markdown 會打包進瀏覽器端的延遲載入 chunk（與改版前相同）。
+
+## 最終審查
+
+由沒看過實作過程的審查者讀整個分支。
+
+- 已修（Critical）：上一頁回到直接開啟的筆記或專案頁顯示找不到。`routes/content-loaders.test.ts` 先失敗後通過。
+- 已修（Important）：`loader` 讀不到檔案時回傳空字串，build 的檢查擋不住空白頁。改成丟錯。
+- 已修（Minor）：各區底下更深的不存在路徑改在該區 layout 顯示；補 Lightbox 的預先渲染測試；`preview.mjs` 改用 `site.config.ts` 的子路徑。
+
+留著沒做的小問題：
+
+- 工具同時列在 `data/tools.ts` 與 `routes.ts`，只加其中一邊不會被擋下（README 有寫兩步）。
+- 預先渲染的 HTML 裡站內連結沒有結尾斜線，不執行 JS 的爬蟲每跳一頁會多一次 301。canonical 與 sitemap 是對的。
+- 「不存在的網址」「不存在的相簿」沒有自動化測試，靠瀏覽器驗收。
+- 深色模式不閃白只驗了結果狀態，沒有量第一次繪製。
