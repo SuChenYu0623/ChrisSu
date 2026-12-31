@@ -1,4 +1,5 @@
 import type { Route } from './+types/project';
+import { PageMeta } from '../components/PageMeta';
 import { findProject } from '../data/projects';
 import { ProjectPage } from '../pages/ProjectsPage/ProjectPage';
 
@@ -19,6 +20,16 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
   return serverLoader();
 }
 
-export default function ProjectRoute({ loaderData }: Route.ComponentProps) {
-  return <ProjectPage text={loaderData.text} />;
+export default function ProjectRoute({ loaderData, params }: Route.ComponentProps) {
+  const found = findProject(params.category, params.slug);
+  return (
+    <>
+      {found ? (
+        <PageMeta title={found.project.title} description={found.project.summary} />
+      ) : (
+        <PageMeta title="找不到頁面" noindex />
+      )}
+      <ProjectPage text={loaderData.text} />
+    </>
+  );
 }

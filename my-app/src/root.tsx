@@ -4,6 +4,7 @@ import type { Route } from './+types/root';
 import { NavigationBar } from './components/NavigationBar';
 import { NotFound } from './components/NotFound';
 import { navItems } from './data/nav';
+import { SITE_TITLE } from './lib/pageMeta';
 import './styles/globals.css';
 import './styles/tokens.css';
 
@@ -38,8 +39,9 @@ export default function App() {
   return <Outlet />;
 }
 
+// 404.html（SPA fallback）在 JS 接手前顯示的內容：先給分頁一個標題
 export function HydrateFallback() {
-  return null;
+  return <title>{SITE_TITLE}</title>;
 }
 
 /** 找不到頁面時顯示找不到；chunk 載入失敗或 render 出錯時顯示訊息與重新載入按鈕 */

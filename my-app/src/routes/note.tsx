@@ -1,5 +1,7 @@
 import type { Route } from './+types/note';
+import { PageMeta } from '../components/PageMeta';
 import { findNote } from '../data/notes';
+import { noteDescription } from '../lib/noteDescription';
 import { Note } from '../pages/NotesPage/Note';
 
 const files = import.meta.glob<string>('../pages/NotesPage/notes/**/*.md', {
@@ -19,6 +21,22 @@ export async function clientLoader({ params, serverLoader }: Route.ClientLoaderA
   return serverLoader();
 }
 
-export default function NoteRoute({ loaderData }: Route.ComponentProps) {
-  return <Note text={loaderData.text} />;
+export default function NoteRoute({ loaderData, params }: Route.ComponentProps) {
+  const found = findNote(params.category, params.slug);
+  return (
+    <>
+      {found ? (
+        <PageMeta
+          title={found.note.title}
+          description={noteDescription(
+            loaderData.text,
+            `${found.note.title}｜${found.category.label}筆記`,
+          )}
+        />
+      ) : (
+        <PageMeta title="找不到頁面" noindex />
+      )}
+      <Note text={loaderData.text} />
+    </>
+  );
 }
