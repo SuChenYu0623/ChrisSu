@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import { formatPeriod } from '../lib/experience';
 import { earlyProjects, otherProjects, profile } from './profile';
 
 describe('個人資料', () => {
@@ -23,7 +24,7 @@ describe('個人資料', () => {
     expect(profile.skillGroups.filter((g) => g.items.length > 7)).toEqual([]);
   });
   test('經歷四筆，新到舊', () => {
-    expect(profile.experience.map((e) => e.period)).toEqual([
+    expect(profile.experience.map(formatPeriod)).toEqual([
       '2025/9 – 現在',
       '2022/7 – 2025/8',
       '2021/9 – 2025/7',

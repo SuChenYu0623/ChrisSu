@@ -4,7 +4,11 @@ export type SkillGroup = {
 };
 
 export type Experience = {
-  period: string;
+  kind: 'work' | 'education';
+  /** 起始年月，格式 YYYY-MM */
+  start: string;
+  /** 結束年月，格式 YYYY-MM；進行中的不寫 */
+  end?: string;
   org: string;
   role: string;
   summary?: string;
@@ -17,7 +21,6 @@ export type Profile = {
   description: string;
   school: string;
   company: string;
-  experienceLength: string;
   certification: string;
   experience: Experience[];
   skillGroups: SkillGroup[];

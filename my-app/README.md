@@ -53,7 +53,7 @@ src/
                            # *.test.ts 檢查索引、md 檔、站內連結與格式規範是否一致
   hooks/                   # 共用 hook（useTheme / useHydrated）
   lib/                     # 純邏輯與測試（extractHeadings / noteSearch / shiki /
-                           # sitePaths / pageMeta / noteDescription / legacyHash）
+                           # sitePaths / pageMeta / noteDescription / legacyHash / experience）
   types/                   # 共用型別
   styles/globals.css       # CSS variables + reset + 全域樣式
   pages/
