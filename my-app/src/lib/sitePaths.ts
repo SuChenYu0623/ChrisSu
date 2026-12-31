@@ -1,7 +1,6 @@
 import { albumIds } from '../data/albumIds';
 import { noteCategories } from '../data/notes';
 import { projectCategories } from '../data/projects';
-import { tools } from '../data/tools';
 
 /** 全站所有頁面的路徑（不含子路徑、不含結尾斜線）。預先渲染與 sitemap 都用這份清單 */
 export function allPaths(): string[] {
@@ -17,8 +16,6 @@ export function allPaths(): string[] {
       `/notes/${cat.key}`,
       ...cat.notes.map((n) => `/notes/${cat.key}/${n.slug}`),
     ]),
-    '/tools',
-    ...tools.map((t) => `/tools/${t.slug}`),
     '/photos',
     ...albumIds.map((id) => `/photos/${id}`),
   ];

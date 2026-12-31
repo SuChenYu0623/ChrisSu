@@ -32,7 +32,7 @@
   - Frontend：React HOOK 整理、Next.js App Router 心得、Chrome Extension 開發筆記
   - DevOps & Cloud：Docker / docker-compose 從零到部署、GCP Cloud Run 實戰、GCS 檔案管理模式、Gemini / Vertex AI API 整合
   - Workflow：Spec-driven dev with Claude：完整流程、Code review prompt 模板、跟 AI 協作的反模式、Plan / spec 文件的長期維護
-- [ ] Tools 只有 2 個，跟新定位關係不大：決定要不要整頁拿掉。
+- [x] Tools 只有 2 個，跟新定位關係不大：決定要不要整頁拿掉。 → 2026-12-31 整頁移除。
 - [ ] Photos 只有 1 本相簿 6 張。
 - [ ] 首頁的「4 年 5 個月」是靜態文字（Hero 說明與 About 卡片各一處），要手動更新。
 - [ ] 待寫的專案頁（暫緩，2026-12-26 決定先不做）：
@@ -52,7 +52,7 @@
 
 ## 視覺與 UX
 
-- [ ] About / Photos / Notes / Tools 四頁的內容寬度與對齊方式不一致。
+- [ ] About / Projects / Notes / Photos 四頁的內容寬度與對齊方式不一致。
 - [x] 筆記 H1 下方有兩條分隔線疊在一起。 → 拿掉 H1 的底線，保留第一個 H2 上方那一條。
 - [x] 筆記側欄搜尋只比對標題。 → 點進搜尋框時載入筆記原文，內文符合的項目下方顯示一行前後文。
 - [x] 筆記總覽卡片每類只列 5 篇，沒有「看全部」的提示。 → 超過 5 篇時顯示「還有 N 篇 →」。
@@ -77,7 +77,6 @@
 - [x] cookie：以換行分隔的輸入會被當成一個 key；不支援 `Cookie: ` 標頭前綴或 DevTools 表格格式。
 - [x] 重複元素：物件 key 順序不同不算重複；`NaN`、`Infinity` 會和 `null` 視為相同。
 - [x] 重複元素：不支援巢狀 key（`a.id`）；指定 key 時沒有提示有幾筆缺該 key。
-- [ ] 重複元素：超過安全整數的數字會失去精度而被誤判為重複。
 - [x] 編輯輸入後、再按「檢查」前，舊結果仍留在畫面。
 - [x] 三顆複製按鈕的無障礙名稱都是「複製」；內容為空時按複製仍顯示「已複製 ✓」；複製失敗時畫面沒反應。
 - [x] 結果區沒有 `aria-live`，結果出現時螢幕報讀不會唸。
