@@ -47,12 +47,12 @@ src/
   routes.ts                # 路由表
   routes/                  # 各路由模組：每頁的 title/description，以及專案頁、筆記頁讀內文的 loader
   vite-env.d.ts
-  components/              # 跨頁面共用（NavigationBar / TextArea / CopyButton / PageMeta / NotFound /
+  components/              # 跨頁面共用（NavigationBar / CopyButton / PageMeta / NotFound /
                            # MarkdownArticle / CodeBlock / TableOfContents）
-  data/                    # 集中所有硬編碼資料（profile / projects / notes / tools / photos / nav）
+  data/                    # 集中所有硬編碼資料（profile / projects / notes / photos / nav）
                            # *.test.ts 檢查索引、md 檔、站內連結與格式規範是否一致
   hooks/                   # 共用 hook（useTheme / useHydrated）
-  lib/                     # 純邏輯與測試（cookieDiff / findDuplicates / extractHeadings / noteSearch / shiki /
+  lib/                     # 純邏輯與測試（extractHeadings / noteSearch / shiki /
                            # sitePaths / pageMeta / noteDescription / legacyHash）
   types/                   # 共用型別
   styles/globals.css       # CSS variables + reset + 全域樣式
@@ -62,7 +62,6 @@ src/
                            # projects/<大類>/<slug>.md 是專案頁內文
     NotesPage/             # Sidebar + Note（內文由 routes/note.tsx 的 loader 在 build 時讀入）
                            # notes/work/ 是主軸總覽，notes/cheatsheet/ 是指令速查
-    ToolsPage/             # cookie-diff / duplication-check 兩個工具
     PhotoPage/             # PhotoLanding / AlbumDetail / MasonryGrid / Lightbox
 ```
 
@@ -74,7 +73,6 @@ src/
 - 專案：在 `src/data/projects.ts` 加一筆索引，並新增 `src/pages/ProjectsPage/projects/<大類>/<slug>.md`（兩邊不一致或不照樣板時 `npm test` 會失敗）
 - 筆記分類與檔案：`src/data/notes.ts` + `src/pages/NotesPage/notes/`（兩邊不一致時 `npm test` 會失敗）
 - 相簿：`src/data/photos.ts`，並把相簿 id 加進 `src/data/albumIds.ts`（兩邊不一致時 `npm test` 會失敗）
-- 新增工具：`src/data/tools.ts` 加一筆，並在 `src/routes.ts` 加一條路由
 - 導覽列：`src/data/nav.ts`
 
 ## 部署

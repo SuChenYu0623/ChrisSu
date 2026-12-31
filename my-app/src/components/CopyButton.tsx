@@ -6,7 +6,6 @@ type Props = {
   /** 給螢幕報讀用的完整名稱，例如「複製程式碼」；畫面上仍顯示「複製」 */
   label: string;
   /** 複製是主要操作時不淡化 */
-  prominent?: boolean;
 };
 
 type Status = 'idle' | 'copied' | 'failed';
@@ -17,7 +16,7 @@ const STATUS_TEXT: Record<Status, string> = {
   failed: '複製失敗',
 };
 
-export function CopyButton({ text, label, prominent }: Props) {
+export function CopyButton({ text, label }: Props) {
   const [status, setStatus] = useState<Status>('idle');
 
   const handleClick = async () => {
@@ -34,7 +33,6 @@ export function CopyButton({ text, label, prominent }: Props) {
 
   const className = [
     styles.button,
-    prominent && styles.prominent,
     status === 'copied' && styles.copied,
     status === 'failed' && styles.failed,
   ]

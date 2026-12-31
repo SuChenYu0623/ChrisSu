@@ -21,7 +21,7 @@ describe('legacyHashToPath', () => {
   });
 
   it('已經有結尾斜線時不重複', () => {
-    expect(legacyHashToPath('#/tools/cookie-diff/')).toBe('tools/cookie-diff/');
+    expect(legacyHashToPath('#/notes/work/ai-applications/')).toBe('notes/work/ai-applications/');
   });
 
   it('不是舊路徑的 hash 不處理', () => {

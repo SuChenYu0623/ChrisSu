@@ -24,7 +24,6 @@ describe('導覽列標出目前項目', () => {
     ['/projects', 'Projects'],
     ['/projects/ai-applications/due-diligence-ai', 'Projects'],
     ['/notes/work/ai-applications', 'Notes'],
-    ['/tools/cookie-diff', 'Tools'],
     ['/photos', 'Photos'],
   ])('%s → %s', (path, label) => {
     // logo 也連到首頁，所以首頁時 About 與 logo 都是目前項目

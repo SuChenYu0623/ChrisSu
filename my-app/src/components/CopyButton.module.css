@@ -25,12 +25,6 @@
 .button:disabled:hover {
   color: var(--app-fg-muted);
 }
-.prominent {
-  opacity: 1;
-}
-.prominent:disabled {
-  opacity: 0.4;
-}
 .copied {
   color: var(--app-accent);
   opacity: 1;

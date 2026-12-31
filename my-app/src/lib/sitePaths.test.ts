@@ -8,8 +8,8 @@ import { albums } from '../data/photos';
 describe('allPaths', () => {
   const paths = allPaths();
 
-  it('包含首頁與四個專區的總覽', () => {
-    expect(paths).toEqual(expect.arrayContaining(['/', '/projects', '/notes', '/tools', '/photos']));
+  it('包含首頁與三個專區的總覽', () => {
+    expect(paths).toEqual(expect.arrayContaining(['/', '/projects', '/notes', '/photos']));
   });
 
   it('包含每個專案大類與每一頁專案', () => {
@@ -26,14 +26,8 @@ describe('allPaths', () => {
     }
   });
 
-  it('包含每個工具與每本相簿', () => {
-    expect(paths).toEqual(
-      expect.arrayContaining([
-        '/tools/cookie-diff',
-        '/tools/duplication-check',
-        '/photos/orange-cat-daily-1',
-      ]),
-    );
+  it('包含每本相簿', () => {
+    expect(paths).toContain('/photos/orange-cat-daily-1');
   });
 
   it('albumIds 與相簿資料一致', () => {

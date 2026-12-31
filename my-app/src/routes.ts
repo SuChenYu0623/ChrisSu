@@ -15,12 +15,6 @@ export default [
     route(':category/:slug', 'routes/note.tsx'),
     route('*', 'routes/not-found.tsx', { id: 'notes-not-found' }),
   ]),
-  route('tools', 'pages/ToolsPage/index.tsx', [
-    index('routes/tools-landing.tsx'),
-    route('cookie-diff', 'routes/tool-cookie-diff.tsx'),
-    route('duplication-check', 'routes/tool-duplication-check.tsx'),
-    route('*', 'routes/tool-not-found.tsx'),
-  ]),
   route('photos', 'pages/PhotoPage/index.tsx', [
     index('routes/photos-landing.tsx'),
     route(':albumId', 'routes/album.tsx'),
