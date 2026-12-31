@@ -79,4 +79,4 @@
 
 ## 相關
 
-- [數據工程](#/notes/work/data-engineering)：擷取之後的建模、回補與資料品質
+- [數據工程](/notes/work/data-engineering)：擷取之後的建模、回補與資料品質

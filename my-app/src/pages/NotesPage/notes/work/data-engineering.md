@@ -22,7 +22,7 @@
 
 ### 來源取得
 
-現職自建 46 個資料源，其中政府公開資料 36 個、社群與搜尋平台 10 個。爬蟲以 fixture 測試偵測網站改版，並區分「沒資料」與「被擋」，避免把被擋當成成功。擷取本身的做法另外寫在[資料擷取與高防護網站](#/notes/work/data-acquisition)。
+現職自建 46 個資料源，其中政府公開資料 36 個、社群與搜尋平台 10 個。爬蟲以 fixture 測試偵測網站改版，並區分「沒資料」與「被擋」，避免把被擋當成成功。擷取本身的做法另外寫在[資料擷取與高防護網站](/notes/work/data-acquisition)。
 
 ### 建模與分層：先定去重鍵，原始與整理分開
 
@@ -77,5 +77,5 @@
 
 ## 相關
 
-- [資料擷取與高防護網站](#/notes/work/data-acquisition)
-- [NBA Fantasy 資料倉儲](#/projects/data-engineering/nba-fantasy-warehouse)：raw、staging、mart 三層與 dbt 的個人專案
+- [資料擷取與高防護網站](/notes/work/data-acquisition)
+- [NBA Fantasy 資料倉儲](/projects/data-engineering/nba-fantasy-warehouse)：raw、staging、mart 三層與 dbt 的個人專案

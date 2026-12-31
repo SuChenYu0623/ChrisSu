@@ -1,5 +1,6 @@
 import { isValidElement, useMemo, type ReactNode } from 'react';
 import Markdown from 'react-markdown';
+import { Link } from 'react-router';
 import remarkGfm from 'remark-gfm';
 import { CodeBlock } from './CodeBlock';
 import type { Heading } from '../lib/extractHeadings';
@@ -46,6 +47,8 @@ export function MarkdownArticle({ text, headings, header, footer }: Props) {
             </h3>
           ),
           a: ({ href, children }) => {
+            // 站內連結交給 router：會帶上子路徑，也不會整頁重新載入
+            if (href?.startsWith('/')) return <Link to={href}>{children}</Link>;
             const isExternal = href?.startsWith('http');
             return (
               <a
