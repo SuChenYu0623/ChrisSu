@@ -32,6 +32,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test
+      # 正式站的網域由 repo 擁有者算出來，不寫死；GitHub Pages 的網域是小寫
+      - name: 算出正式站的網域
+        run: echo "VITE_SITE_ORIGIN=https://${GITHUB_REPOSITORY_OWNER,,}.github.io" >> "$GITHUB_ENV"
       - run: npm run build
 
   # 只有 push 到 master 且 check 通過才部署
@@ -52,9 +55,12 @@ jobs:
           cache: 'npm'
           cache-dependency-path: my-app/package-lock.json
       - run: npm ci
+      # 正式站的網域由 repo 擁有者算出來，不寫死；GitHub Pages 的網域是小寫
+      - name: 算出正式站的網域
+        run: echo "VITE_SITE_ORIGIN=https://${GITHUB_REPOSITORY_OWNER,,}.github.io" >> "$GITHUB_ENV"
       - run: npm run build
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: my-app/dist
+          publish_dir: my-app/build/client
           publish_branch: gh-pages

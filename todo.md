@@ -10,7 +10,7 @@
 - [x] shiki 的 11 種語言在第一次顯示 code block 時全部載入，可改成用到才載入。 → 改成用到哪個語言才下載（`lib/shiki.ts`）。
 - [x] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration）。 → 升到 v8（套件從 `react-router-dom` 換成 `react-router`），`npm audit` 回報 0 則。
 - [x] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle；可用 `npm audit fix` 修（會連帶更新 lockfile 內其他套件）。 → 已跑 `npm audit fix`，只動到 lockfile。
-- [ ] `og:image` 是相對路徑，社群分享預覽抓不到圖。改絕對網址需要決定正式站網址放哪裡。
+- [x] `og:image` 是相對路徑，社群分享預覽抓不到圖。 → 網域由 CI 算出來放進 `VITE_SITE_ORIGIN`，build 時輸出絕對網址。
 - [x] `actions/checkout`、`actions/setup-node` 升到 v7（Node 24）。
 - [ ] `peaceiris/actions-gh-pages@v4` 目前跑在 Node 24，沒有棄用警告；之後換部署方式時一併處理。
 - [ ] Actions 用 tag 而非 commit SHA 固定版本。
@@ -43,7 +43,10 @@
 
 ## SEO 與架構
 
-- [ ] HashRouter 加上全站共用同一個 `<title>`，筆記不會被搜尋引擎個別收錄；也無法用網址直接連到筆記的某個小標。
+- [x] HashRouter 加上全站共用同一個 `<title>`，筆記不會被搜尋引擎個別收錄。 → 改用 React Router framework 模式，build 時為每一頁產生含內文與各自 head 的 HTML，並產生 `sitemap.xml`。
+- [ ] 無法用網址直接連到筆記或專案頁的某個小標。
+- [ ] 程式碼區塊在預先渲染的 HTML 裡是未上色的，瀏覽器接手後才上色。
+- [ ] 全站的 `og:image` 都是同一張頭像，沒有各頁自己的預覽圖。
 - [ ] 筆記清單仍要維護 `data/notes.ts` 和 `.md` 兩處（漏掉會被 `notes.test.ts` 擋下，但還是兩處）。
 - [ ] 相片寬高要手寫在 `data/photos.ts`。
 
