@@ -4,15 +4,25 @@ import type { Route } from './+types/root';
 import { NavigationBar } from './components/NavigationBar';
 import { NotFound } from './components/NotFound';
 import { navItems } from './data/nav';
+import { initTheme } from './hooks/useTheme';
+import { legacyHashToPath } from './lib/legacyHash';
 import { SITE_TITLE } from './lib/pageMeta';
 import './styles/globals.css';
 import './styles/tokens.css';
 
 const ICON = `${import.meta.env.BASE_URL}home_icon.jpg`;
 
+// 要在畫面出現前執行的兩件事，所以放成 <head> 的行內 script：
+// 1. 舊的 #/… 連結轉到新網址
+// 2. 設好主題，避免深色模式先閃一下淺色
+const HEAD_SCRIPT = `(function(){var p=(${legacyHashToPath.toString()})(location.hash);if(p!==null){location.replace(${JSON.stringify(
+  import.meta.env.BASE_URL,
+)}+p);return}(${initTheme.toString()})()})()`;
+
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="zh-Hant">
+    // data-theme 由行內 script 設定，React 不知道這個屬性
+    <html lang="zh-Hant" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,6 +30,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" href={ICON} />
         <link rel="apple-touch-icon" href={ICON} />
         <link rel="manifest" href={`${import.meta.env.BASE_URL}manifest.json`} />
+        {/* 兩邊 build 的函式字串排版不同（壓縮與否），內容等價 */}
+        <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />
         <Links />
       </head>
       <body>
