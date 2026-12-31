@@ -72,6 +72,8 @@ export type NoteCategory = {
 
 export type Photo = {
   src: string;
+  /** 縮圖，用在格狀頁、封面與 Lightbox 底部那排 */
+  thumb: string;
   alt: string;
   width: number;
   height: number;

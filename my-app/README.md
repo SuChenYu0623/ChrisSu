@@ -72,7 +72,7 @@ src/
 - 定位、經歷、Skills、不屬於大類的作品卡片：`src/data/profile.ts`
 - 專案：在 `src/data/projects.ts` 加一筆索引，並新增 `src/pages/ProjectsPage/projects/<大類>/<slug>.md`（兩邊不一致或不照樣板時 `npm test` 會失敗）
 - 筆記分類與檔案：`src/data/notes.ts` + `src/pages/NotesPage/notes/`（兩邊不一致時 `npm test` 會失敗）
-- 相簿：`src/data/photos.ts`，並把相簿 id 加進 `src/data/albumIds.ts`（兩邊不一致時 `npm test` 會失敗）
+- 相簿：`src/data/photos.ts`（每張照片 import 兩次：原圖，以及路徑後面加 `?w=640&format=webp` 的縮圖，縮圖由 `vite-imagetools` 在 build 時產生），並把相簿 id 加進 `src/data/albumIds.ts`（兩邊不一致時 `npm test` 會失敗）
 - 導覽列：`src/data/nav.ts`
 
 ## 部署

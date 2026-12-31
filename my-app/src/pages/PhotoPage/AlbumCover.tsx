@@ -13,7 +13,7 @@ export function AlbumCover({ album }: Props) {
       <div className={styles.imageWrapper}>
         <img
           className={styles.image}
-          src={cover.src}
+          src={cover.thumb}
           alt={`${album.title} 封面`}
           width={cover.width}
           height={cover.height}

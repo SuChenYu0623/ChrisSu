@@ -5,7 +5,8 @@
 
 ## 瘦身與部署（PR #6 之後那一輪沒做完的）
 
-- [ ] 相簿原圖 200–370 KB 直接當縮圖（需要新增圖片處理依賴）。
+- [x] 相簿原圖 200–370 KB 直接當縮圖（需要新增圖片處理依賴）。 → 新增 `vite-imagetools`，build 時產生 640px 寬的 WebP 縮圖（14–50 KB）；Lightbox 大圖仍用原圖。
+- [ ] `npm audit` 有 1 則 moderate（`minimatch`，來自 typescript-eslint 的間接依賴，不進正式站），可用 `npm audit fix` 修。
 - [ ] markdown 渲染的共用 chunk 323 kB（gzip 約 100 kB），主要是 react-markdown 與 shiki core；筆記頁與專案頁共用，進這兩種頁面才會載入。
 - [x] shiki 的 11 種語言在第一次顯示 code block 時全部載入，可改成用到才載入。 → 改成用到哪個語言才下載（`lib/shiki.ts`）。
 - [x] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration）。 → 升到 v8（套件從 `react-router-dom` 換成 `react-router`），`npm audit` 回報 0 則。
@@ -48,7 +49,7 @@
 - [ ] 程式碼區塊在預先渲染的 HTML 裡是未上色的，瀏覽器接手後才上色。
 - [ ] 全站的 `og:image` 都是同一張頭像，沒有各頁自己的預覽圖。
 - [ ] 筆記清單仍要維護 `data/notes.ts` 和 `.md` 兩處（漏掉會被 `notes.test.ts` 擋下，但還是兩處）。
-- [ ] 相片寬高要手寫在 `data/photos.ts`。
+- [ ] 相片寬高要手寫在 `data/photos.ts`（`vite-imagetools` 的 `as=metadata` 可以取得，還沒用）。
 
 ## 視覺與 UX
 

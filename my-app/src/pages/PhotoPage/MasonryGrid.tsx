@@ -19,7 +19,7 @@ export function MasonryGrid({ photos, onPhotoClick }: Props) {
         >
           <img
             className={styles.image}
-            src={photo.src}
+            src={photo.thumb}
             alt={photo.alt}
             width={photo.width}
             height={photo.height}
