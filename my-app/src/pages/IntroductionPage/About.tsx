@@ -1,10 +1,13 @@
+import type { ReactNode } from 'react';
 import { profile } from '../../data/profile';
+import { formatPeriod } from '../../lib/experience';
+import { ExperienceLength } from './ExperienceLength';
 import styles from './IntroductionPage.module.css';
 
-const cards: { label: string; value: string }[] = [
+const cards: { label: string; value: ReactNode }[] = [
   { label: 'Education', value: profile.school },
   { label: 'Currently', value: profile.company },
-  { label: 'Experience', value: profile.experienceLength },
+  { label: 'Experience', value: <ExperienceLength /> },
   { label: 'Certification', value: profile.certification },
 ];
 
@@ -22,8 +25,8 @@ export function About() {
       </div>
       <ol className={styles.timeline}>
         {profile.experience.map((item) => (
-          <li key={item.period} className={styles.timelineItem}>
-            <p className={styles.timelinePeriod}>{item.period}</p>
+          <li key={item.start} className={styles.timelineItem}>
+            <p className={styles.timelinePeriod}>{formatPeriod(item)}</p>
             <div>
               <p className={styles.timelineTitle}>
                 {item.org}

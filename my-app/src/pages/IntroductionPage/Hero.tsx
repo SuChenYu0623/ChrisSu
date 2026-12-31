@@ -1,4 +1,5 @@
 import { profile } from '../../data/profile';
+import { ExperienceLength } from './ExperienceLength';
 import styles from './IntroductionPage.module.css';
 
 export function Hero() {
@@ -10,7 +11,10 @@ export function Hero() {
           <span className={styles.heroTitleAccent}>.</span>
         </h1>
         <p className={styles.heroTagline}>{profile.tagline}</p>
-        <p className={styles.heroDescription}>{profile.description}</p>
+        <p className={styles.heroDescription}>
+          <ExperienceLength />
+          {profile.description}
+        </p>
         <div className={styles.heroCtas}>
           <button
             type="button"

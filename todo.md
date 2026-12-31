@@ -34,7 +34,7 @@
   - Workflow：Spec-driven dev with Claude：完整流程、Code review prompt 模板、跟 AI 協作的反模式、Plan / spec 文件的長期維護
 - [x] Tools 只有 2 個，跟新定位關係不大：決定要不要整頁拿掉。 → 2026-12-31 整頁移除。
 - [ ] Photos 只有 1 本相簿 6 張。
-- [ ] 首頁的「4 年 5 個月」是靜態文字（Hero 說明與 About 卡片各一處），要手動更新。
+- [x] 首頁的「4 年 5 個月」是靜態文字（Hero 說明與 About 卡片各一處），要手動更新。 → 由經歷的起訖年月算出來，瀏覽器接手後用當下日期再算一次。
 - [ ] 待寫的專案頁（暫緩，2026-12-26 決定先不做）：
   - 資料擷取：App 商店評論收錄、求職網站收錄、電商數據收錄（前公司）、以 Chrome Extension 當 worker 的新聞爬蟲（個人）
 - [ ] 某個大類的專案頁都寫完後，移除該大類的總覽筆記與 `projects.ts` 的 `overviewNotePath`。
