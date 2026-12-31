@@ -30,7 +30,7 @@ export function LightboxThumbnails({ photos, currentIndex, onSelect }: Props) {
           aria-label={`第 ${index + 1} 張：${photo.alt}`}
           aria-current={index === currentIndex ? 'true' : undefined}
         >
-          <img src={photo.src} alt="" />
+          <img src={photo.thumb} alt="" />
         </button>
       ))}
     </div>
