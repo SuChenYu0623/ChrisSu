@@ -4,8 +4,8 @@ import {
   useNavigate,
   useParams,
   useSearchParams,
-  Navigate,
 } from 'react-router';
+import { NotFound } from '../../components/NotFound';
 import { findAlbumById } from '../../data/photos';
 import { MasonryGrid } from './MasonryGrid';
 import { Lightbox } from './Lightbox';
@@ -18,7 +18,7 @@ export function AlbumDetail() {
   const navigate = useNavigate();
   const album = albumId ? findAlbumById(albumId) : undefined;
 
-  if (!album) return <Navigate to="/photos" replace />;
+  if (!album) return <NotFound what="相簿" to="/photos" label="回相簿總覽" />;
 
   const photoParam = searchParams.get('photo');
   const parsed = photoParam !== null ? Number(photoParam) : NaN;

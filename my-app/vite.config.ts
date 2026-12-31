@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { reactRouter } from '@react-router/dev/vite';
+import { BASE } from './site.config.ts';
 
 export default defineConfig({
-  plugins: [react({ include: /\.(js|jsx|ts|tsx)$/ })],
-  base: '/ChrisSu/',
-  build: { outDir: 'dist' },
+  plugins: [reactRouter()],
+  base: BASE,
   server: { port: 3000, open: true },
 });

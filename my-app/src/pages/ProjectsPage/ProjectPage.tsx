@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { MarkdownArticle } from '../../components/MarkdownArticle';
 import { TableOfContents } from '../../components/TableOfContents';
@@ -6,25 +6,9 @@ import { extractHeadings } from '../../lib/extractHeadings';
 import { findProject, projectPath, sourceLabel } from '../../data/projects';
 import styles from './ProjectsPage.module.css';
 
-export function ProjectPage() {
+export function ProjectPage({ text }: { text: string }) {
   const { category: key, slug } = useParams<{ category: string; slug: string }>();
-  const [text, setText] = useState('');
   const found = findProject(key, slug);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (!found) return;
-    import(`./projects/${key}/${slug}.md?raw`)
-      .then((module: { default: string }) => {
-        if (!cancelled) setText(module.default);
-      })
-      .catch(() => {
-        if (!cancelled) setText('');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [found, key, slug]);
 
   const headings = useMemo(() => extractHeadings(text), [text]);
 

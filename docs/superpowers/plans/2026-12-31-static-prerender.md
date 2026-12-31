@@ -29,22 +29,22 @@
 
 ### 任務 1：骨架
 
-- [ ] 安裝 `@react-router/dev`（dev）、`@react-router/node`；移除 `@vitejs/plugin-react`。
-- [ ] `site.config.ts`：`export const BASE = '/ChrisSu/'`。
-- [ ] `vite.config.ts` 改用 `reactRouter()`；新增 `vitest.config.ts`（不含 `reactRouter()`）。
-- [ ] `react-router.config.ts`：`appDirectory: 'src'`、`basename: BASE`、`ssr: false`、`prerender` 先列靜態路徑。
-- [ ] `src/root.tsx`（`Layout`、`App`、`ErrorBoundary`、`HydrateFallback`）、`src/entry.client.tsx`、`src/routes.ts`、`src/routes/*`。
-- [ ] 刪除 `index.html`、`src/main.tsx`、`src/App.tsx`、`src/App.test.tsx`、`src/components/ErrorBoundary.tsx`。
-- [ ] 各區的 layout 由 `<Routes>` 改成 `<Outlet>`。
-- [ ] `package.json` scripts、`.gitignore`（`.react-router/`）、`tsconfig`。
-- [ ] 驗證：`npm run dev` 可開、`npm run build` 產出各靜態頁的 HTML。
+- [x] 安裝 `@react-router/dev`（dev）、`@react-router/node`；移除 `@vitejs/plugin-react`。
+- [x] `site.config.ts`：`export const BASE = '/ChrisSu/'`。
+- [x] `vite.config.ts` 改用 `reactRouter()`；新增 `vitest.config.ts`（不含 `reactRouter()`）。
+- [x] `react-router.config.ts`：`appDirectory: 'src'`、`basename: BASE`、`ssr: false`、`prerender` 先列靜態路徑。
+- [x] `src/root.tsx`（`Layout`、`App`、`ErrorBoundary`、`HydrateFallback`）、`src/entry.client.tsx`、`src/routes.ts`、`src/routes/*`。
+- [x] 刪除 `index.html`、`src/main.tsx`、`src/App.tsx`、`src/App.test.tsx`、`src/components/ErrorBoundary.tsx`。
+- [x] 各區的 layout 由 `<Routes>` 改成 `<Outlet>`。
+- [x] `package.json` scripts、`.gitignore`（`.react-router/`）、`tsconfig`。
+- [x] 驗證：`npm run dev` 可開、`npm run build` 產出各靜態頁的 HTML。
 
 ### 任務 2：資料載入與找不到
 
-- [ ] `src/lib/sitePaths.ts`：`allPaths(): string[]`，由 projects、notes、tools、相簿 id 產生；`prerender` 用它。先寫測試。
-- [ ] 專案頁、筆記頁的 `loader` 讀 markdown；元件改用 `loaderData`。
-- [ ] 不存在的 slug：以索引判斷，存在才取資料；確認直接開啟與站內點擊都顯示找不到（審查重點 1）。**行不通就停下來回報。**
-- [ ] 大類、分類、相簿、工具的不存在改為就地顯示找不到；`*` 路由整頁找不到。
+- [x] `src/lib/sitePaths.ts`：`allPaths(): string[]`，由 projects、notes、tools、相簿 id 產生；`prerender` 用它。先寫測試。
+- [x] 專案頁、筆記頁的 `loader` 讀 markdown；元件改用 `loaderData`。
+- [x] 不存在的 slug：以索引判斷，存在才取資料；確認直接開啟與站內點擊都顯示找不到（審查重點 1）。**行不通就停下來回報。**
+- [x] 大類、分類、相簿、工具的不存在改為就地顯示找不到；`*` 路由整頁找不到。
 
 ### 任務 3：每頁的 head
 
@@ -74,8 +74,8 @@
 
 ### 任務 8：build 後處理、preview、CI
 
-- [ ] `scripts/postbuild.mjs`：`404.html`、搬移、檢查、`sitemap.xml`、`robots.txt`。
-- [ ] `npm run preview` 模擬 GitHub Pages。
+- [x] `scripts/postbuild.mjs`：`404.html`、搬移、檢查、`sitemap.xml`、`robots.txt`。
+- [x] `npm run preview` 模擬 GitHub Pages。
 - [ ] `.env.example`；`ci.yml` 的 `publish_dir` 與 `VITE_SITE_ORIGIN`。
 
 ### 任務 9：測試與文件
@@ -91,4 +91,8 @@
 
 ## 決定紀錄
 
-（實作中偏離計畫或 spec 的決定記在這裡。）
+- build 後處理不寫成獨立的 `.mjs`，改成 `scripts/postbuild.ts` 並由 `react-router.config.ts` 的 `buildEnd` 呼叫。原因：這樣可以直接用 `BASE` 與 `allPaths()`，不用另外想辦法讓 Node 讀 TS 的資料檔；也能寫單元測試。
+- 新增開發依賴 `@types/node`（spec 沒列）。原因：`scripts/` 與設定檔用到 Node 內建模組，TypeScript 6 預設不再自動載入型別，納入型別檢查就需要它。若不接受，替代作法是把這些檔案排除在型別檢查之外。
+- 移除 `tsconfig.node.json`，設定檔與腳本併入 `tsconfig.json`。原因：`sitePaths.ts` 同時被兩個專案引用會衝突，分兩份設定沒有好處。
+- 相簿 id 另外放在 `src/data/albumIds.ts`（spec 已預告），由 `sitePaths.test.ts` 檢查與 `photos.ts` 一致。
+- `preview` 用 `scripts/preview.mjs`（只用 Node 內建模組），`vite preview` 做不到 GitHub Pages 的 404 與結尾斜線規則。
