@@ -14,14 +14,14 @@
 - [x] `brace-expansion` 的 high 通報來自開發工具的間接依賴，不進 production bundle；可用 `npm audit fix` 修（會連帶更新 lockfile 內其他套件）。 → 已跑 `npm audit fix`，只動到 lockfile。
 - [x] `og:image` 是相對路徑，社群分享預覽抓不到圖。 → 網域由 CI 算出來放進 `VITE_SITE_ORIGIN`，build 時輸出絕對網址。
 - [x] `actions/checkout`、`actions/setup-node` 升到 v7（Node 24）。
-- [ ] `peaceiris/actions-gh-pages@v4` 目前跑在 Node 24，沒有棄用警告；之後換部署方式時一併處理。
-- [ ] Actions 用 tag 而非 commit SHA 固定版本。
-- [ ] 評估改用 GitHub 官方 Pages 部署（`actions/deploy-pages`），不需要 `gh-pages` 分支與 `contents: write`。
-- [ ] `deploy` job 重新 build 一次，沒有沿用 `check` job 的產出。
+- [x] `peaceiris/actions-gh-pages@v4` 目前跑在 Node 24，沒有棄用警告；之後換部署方式時一併處理。 → 改用官方部署後不再使用。
+- [ ] Actions 用 tag 而非 commit SHA 固定版本。（2027-01-03 決定先不做：改用官方部署後只剩 GitHub 自家的 actions；要做的話連 Dependabot 一起加。）
+- [x] 評估改用 GitHub 官方 Pages 部署（`actions/deploy-pages`），不需要 `gh-pages` 分支與 `contents: write`。 → 已改用；`gh-pages` 分支不再更新。
+- [x] `deploy` job 重新 build 一次，沒有沿用 `check` job 的產出。 → `check` 上傳 build 產出，`deploy` 直接部署那一份。
 - [x] `ci.yml` 沒有 `concurrency`：連續兩次 push master 時，較早的部署可能晚完成而蓋掉較新的內容。 → 加上 workflow 層級的 `concurrency`，同分支的新 run 會取消舊的。
 - [x] chunk 載入失敗時只會自動重新載入一次；持續失敗（離線、檔案真的壞掉）仍是整頁空白，沒有錯誤邊界。 → 加上 `ErrorBoundary`，持續失敗時顯示訊息與重新載入按鈕。
 - [x] react-router 6.30 在開發模式會印兩則 v7 future flag 警告（production 不會）。 → 升到 v8 後這兩個行為已是預設，不再需要 flag。
-- [ ] 沒有自訂網域。
+- [ ] 沒有自訂網域。（需要先有網域。）
 - [x] `ToolsPage.module.css` 的 `.col2` / `.col6` / `.col4` 是舊命名。 → 改名為 `.colKey` / `.colValue` / `.colStatus`。
 - [ ] `public/home_icon.jpg` 同時當 favicon、apple-touch-icon 與 manifest 圖示，沒有各尺寸的版本。
 
