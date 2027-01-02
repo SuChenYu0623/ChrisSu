@@ -1,5 +1,5 @@
 .landing {
-  max-width: 1280px;
+  max-width: var(--app-page-width);
   margin: 0 auto;
   padding: var(--space-5) var(--space-4);
   font-family: var(--app-font-sans);
