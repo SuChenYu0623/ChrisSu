@@ -62,7 +62,7 @@ src/
     ProjectsPage/          # 全部專案 / 單一大類 / 專案頁（固定樣板）
                            # projects/<大類>/<slug>.md 是專案頁內文
     NotesPage/             # Sidebar + Note（內文由 routes/note.tsx 的 loader 在 build 時讀入）
-                           # notes/work/ 是主軸總覽，notes/cheatsheet/ 是指令速查
+                           # notes/work/ 是主軸總覽；指令速查放 notes/cheatsheet/（目前沒有文章）
     PhotoPage/             # PhotoLanding / AlbumDetail / MasonryGrid / Lightbox
 ```
 

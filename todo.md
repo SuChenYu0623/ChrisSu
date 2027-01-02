@@ -28,7 +28,7 @@
 ## 內容
 
 - [ ] 待寫的筆記題目（原本只有「待補」的 31 篇已移除，要寫時照 `docs/content-guide.md` 的格式加回來）：
-  - Cheatsheet：Pandas & Numpy、MSSQL 速查、PostgreSQL 速查、Elasticsearch 速查、Docker / docker-compose、gcloud / gsutil、Redis 指令、Git 速查
+  - Cheatsheet（格式見 `docs/content-guide.md` 的「速查類的格式」；2027-01-03 移除沒寫完的兩篇，分類要在 `notes.ts` 加回來）：Python 常用指令、JavaScript 常用指令、Pandas & Numpy、MSSQL 速查、PostgreSQL 速查、Elasticsearch 速查、Docker / docker-compose、gcloud / gsutil、Redis 指令、Git 速查
   - Crawling：爬蟲系統架構：排程 → 抓取 → 資料流、Python 爬蟲工具選擇：requests / httpx / curl-cffi、Scrapy 實戰心得、Playwright 反偵測技巧、JS F12 inline 爬蟲技巧、逆向解密、RabbitMQ 在爬蟲流程的角色
   - Backend & System Design：FastAPI 基礎與心得、RabbitMQ：交換器 / queue / ack 策略、Redis：cache / rate limit / 分散式鎖、Postgres vs Elasticsearch：什麼用什麼、Docker compose 多服務組合
   - Frontend：React HOOK 整理、Next.js App Router 心得、Chrome Extension 開發筆記
