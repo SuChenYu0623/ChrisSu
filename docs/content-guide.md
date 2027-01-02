@@ -190,6 +190,8 @@ repo 與網站都是公開的。以下適用於網站內容、commit message 與
 - `# 題目` 下一定有一行引用格式的結論。
 - 站內連結寫成 `[文字](/notes/<分類>/<slug>)` 或 `[文字](/projects/<大類>/<slug>)`，不要加 `#`，也不要寫子路徑 `/ChrisSu`。指向不存在的頁面時測試會失敗。
 
+- 程式碼區塊要標語言。有上色的語言：`python`、`javascript`、`typescript`、`tsx`、`jsx`、`bash`、`shell`、`json`、`css`、`html`、`markdown`、`sql`、`yaml`、`dockerfile`；其他語言會顯示成沒有顏色的純文字，要用新語言時在 `my-app/src/lib/shiki.ts` 加一行。
+
 ### 文句
 
 - 結論先行：每個小節第一句就是決定或結果，背景放後面。
