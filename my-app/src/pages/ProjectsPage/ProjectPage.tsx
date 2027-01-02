@@ -2,11 +2,12 @@ import { useMemo } from 'react';
 import { Link, useParams } from 'react-router';
 import { MarkdownArticle } from '../../components/MarkdownArticle';
 import { TableOfContents } from '../../components/TableOfContents';
+import type { CodeHtml } from '../../lib/codeBlocks';
 import { extractHeadings } from '../../lib/extractHeadings';
 import { findProject, projectPath, sourceLabel } from '../../data/projects';
 import styles from './ProjectsPage.module.css';
 
-export function ProjectPage({ text }: { text: string }) {
+export function ProjectPage({ text, codeHtml }: { text: string; codeHtml?: CodeHtml }) {
   const { category: key, slug } = useParams<{ category: string; slug: string }>();
   const found = findProject(key, slug);
 
@@ -27,6 +28,7 @@ export function ProjectPage({ text }: { text: string }) {
       <MarkdownArticle
         text={text}
         headings={headings}
+        codeHtml={codeHtml}
         header={
           <>
             <nav aria-label="breadcrumb" className={styles.breadcrumb}>

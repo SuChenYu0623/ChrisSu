@@ -1,18 +1,9 @@
 import { useEffect, useState } from 'react';
 import type { Heading } from '../lib/extractHeadings';
+import { goToHeading } from '../lib/goToHeading';
 import styles from './TableOfContents.module.css';
 
 type Props = { headings: Heading[] };
-
-function goToHeading(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-  el.focus({ preventScroll: true });
-  // 網址換成這個小標，方便複製；沿用原本的 state，router 的瀏覽紀錄才不會亂
-  history.replaceState(history.state, '', `#${id}`);
-}
 
 /** 筆記頁在內層容器捲動，專案頁在視窗捲動：找出實際在捲動的那一個 */
 function findScroller(el: Element): HTMLElement | Window {

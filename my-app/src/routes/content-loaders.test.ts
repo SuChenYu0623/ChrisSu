@@ -48,6 +48,12 @@ describe('專案頁的資料載入', () => {
     ).toEqual({ text: '' });
   });
 
+  it('build 時的 loader 連同上色後的程式碼一起回傳', async () => {
+    const { text, codeHtml } = await projectRoute.loader(args(params));
+    expect(text).toContain('```');
+    expect(Object.values(codeHtml).join('')).toContain('class="shiki');
+  });
+
   it('build 時讀不到檔案就丟錯，不產生空白頁', async () => {
     await expect(
       projectRoute.loader(args({ category: 'ai-applications', slug: 'nope' })),
