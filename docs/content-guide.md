@@ -204,7 +204,7 @@ repo 與網站都是公開的。以下適用於網站內容、commit message 與
 ### 檔案與索引
 
 - 檔案放在 `my-app/src/pages/NotesPage/notes/<分類>/<slug>.md`，slug 用英文小寫與連字號。
-- 同時在 `my-app/src/data/notes.ts` 加一筆索引。兩邊不一致時 `notes.test.ts` 會失敗。
+- 同時在 `my-app/src/data/notes.ts` 加一筆索引，`title` 要跟 `.md` 第一行的 `# 題目` 一樣。漏加或標題不一致時 `notes.test.ts` 會失敗。
 - 沒寫完的筆記不放上來；題目先記在 `todo.md`。
 
 ### 分類
