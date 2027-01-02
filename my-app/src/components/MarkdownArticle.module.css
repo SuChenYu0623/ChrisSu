@@ -1,6 +1,7 @@
 .article {
-  max-width: 800px;
-  padding: var(--space-3) var(--space-3) var(--space-5);
+  max-width: var(--app-text-width);
+  /* 左右內距由外層的版面給，文字才會跟其他頁的左緣對齊 */
+  padding: var(--space-3) 0 var(--space-5);
   font-size: 16px;
   line-height: 1.7;
   color: var(--app-fg);
