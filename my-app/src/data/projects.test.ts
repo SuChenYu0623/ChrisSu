@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { findCategory, findProject, projectCategories, projectPath } from './projects';
 import { noteCategories } from './notes';
+import { extractHeadings } from '../lib/extractHeadings';
 
 const prefix = '../pages/ProjectsPage/projects/';
 const files = import.meta.glob<string>('../pages/ProjectsPage/projects/**/*.md', {
@@ -8,6 +9,7 @@ const files = import.meta.glob<string>('../pages/ProjectsPage/projects/**/*.md',
   import: 'default',
   eager: true,
 });
+const notePrefix = '../pages/NotesPage/notes/';
 const noteFiles = import.meta.glob<string>('../pages/NotesPage/notes/**/*.md', {
   query: '?raw',
   import: 'default',
@@ -120,15 +122,31 @@ describe.each(listed)('%s 照專案頁樣板', (path) => {
   });
 });
 
-describe('站內連結都指向存在的頁面', () => {
-  const targets = new Set([
-    ...noteCategories.flatMap((c) => c.notes.map((n) => `/notes/${c.key}/${n.slug}`)),
-    ...all.map(({ c, p }) => projectPath(c.key, p.slug)),
-    ...projectCategories.map((c) => projectPath(c.key)),
+describe('站內連結都指向存在的頁面與小標', () => {
+  // 路徑 → 該頁有哪些小標 id；分類頁沒有內文
+  const pages = new Map<string, string[]>([
+    ...projectCategories.map((c): [string, string[]] => [projectPath(c.key), []]),
+    ...all.map(({ c, p }): [string, string[]] => [
+      projectPath(c.key, p.slug),
+      extractHeadings(files[`${prefix}${c.key}/${p.slug}.md`] ?? '').map((h) => h.id),
+    ]),
+    ...noteCategories.flatMap((c) =>
+      c.notes.map((n): [string, string[]] => [
+        `/notes/${c.key}/${n.slug}`,
+        extractHeadings(noteFiles[`${notePrefix}${c.key}/${n.slug}.md`] ?? '').map((h) => h.id),
+      ]),
+    ),
   ]);
   test.each(Object.entries({ ...files, ...noteFiles }))('%s', (_path, md) => {
-    // 站內連結寫成 /notes/…、/projects/…；舊的 #/… 寫法不能再出現
-    const links = [...md.matchAll(/\]\((#?\/[^)]+)\)/g)].map((m) => m[1]);
-    expect(links.filter((l) => !targets.has(l))).toEqual([]);
+    // 站內連結寫成 /notes/…、/projects/…，可以加 #小標；同一頁的小標寫成 #小標。
+    // 舊的 #/… 寫法不能再出現
+    const links = [...md.matchAll(/\]\(([#/][^)]*)\)/g)].map((m) => m[1]);
+    const own = extractHeadings(md).map((h) => h.id);
+    const broken = links.filter((link) => {
+      const [path, id] = link.split('#');
+      const ids = path ? pages.get(path) : own;
+      return !ids || (id !== undefined && !ids.includes(id));
+    });
+    expect(broken).toEqual([]);
   });
 });

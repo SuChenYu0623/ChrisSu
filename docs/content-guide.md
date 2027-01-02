@@ -188,7 +188,10 @@ repo 與網站都是公開的。以下適用於網站內容、commit message 與
 - 前四個 `##`（目的、遇到的問題、做法、成果）必填且順序固定；後兩個選填，順序固定。
 - 小節只用 `###`，目錄只收 `##` 與 `###`。
 - `# 題目` 下一定有一行引用格式的結論。
-- 站內連結寫成 `[文字](/notes/<分類>/<slug>)` 或 `[文字](/projects/<大類>/<slug>)`，不要加 `#`，也不要寫子路徑 `/ChrisSu`。指向不存在的頁面時測試會失敗。
+- 站內連結寫成 `[文字](/notes/<分類>/<slug>)` 或 `[文字](/projects/<大類>/<slug>)`，不要寫子路徑 `/ChrisSu`，也不要用舊的 `#/…` 寫法。
+- 要連到某一節時在後面加 `#<小標>`，例如 `/notes/work/data-engineering#成果`；同一篇裡的小標寫成 `[文字](#<小標>)`。小標的網址可以在頁面上把滑鼠移到小標、點旁邊的 `#` 取得。指向不存在的頁面或小標時測試會失敗。
+- 小標改名會讓連到它的連結失效（測試會擋下站內的，擋不到站外的），已發布的筆記盡量不改小標。
+- 程式碼區塊要標語言。有上色的語言：`python`、`javascript`、`typescript`、`tsx`、`jsx`、`bash`、`shell`、`json`、`css`、`html`、`markdown`、`sql`、`yaml`、`dockerfile`；其他語言會顯示成沒有顏色的純文字，要用新語言時在 `my-app/src/lib/shiki.ts` 加一行。
 
 ### 文句
 
@@ -201,7 +204,7 @@ repo 與網站都是公開的。以下適用於網站內容、commit message 與
 ### 檔案與索引
 
 - 檔案放在 `my-app/src/pages/NotesPage/notes/<分類>/<slug>.md`，slug 用英文小寫與連字號。
-- 同時在 `my-app/src/data/notes.ts` 加一筆索引。兩邊不一致時 `notes.test.ts` 會失敗。
+- 同時在 `my-app/src/data/notes.ts` 加一筆索引，`title` 要跟 `.md` 第一行的 `# 題目` 一樣。漏加或標題不一致時 `notes.test.ts` 會失敗。
 - 沒寫完的筆記不放上來；題目先記在 `todo.md`。
 
 ### 分類

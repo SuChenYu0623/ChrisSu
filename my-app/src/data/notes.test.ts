@@ -20,6 +20,14 @@ describe('筆記索引與檔案一致', () => {
   test('沒有只寫「待補」的筆記', () => {
     expect(onDisk.filter((p) => files[prefix + p].includes('待補'))).toEqual([]);
   });
+  test('索引的標題跟 md 第一行的標題一致', () => {
+    const mismatched = noteCategories.flatMap((c) =>
+      c.notes
+        .filter((n) => files[`${prefix}${c.key}/${n.slug}.md`]?.split('\n')[0] !== `# ${n.title}`)
+        .map((n) => `${c.key}/${n.slug}`),
+    );
+    expect(mismatched).toEqual([]);
+  });
   test('沒有空的分類', () => {
     expect(noteCategories.filter((c) => c.notes.length === 0)).toEqual([]);
   });

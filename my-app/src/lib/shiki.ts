@@ -22,6 +22,9 @@ const LANGUAGES: Record<string, () => LanguageInput> = {
   css: () => import('shiki/langs/css.mjs'),
   html: () => import('shiki/langs/html.mjs'),
   markdown: () => import('shiki/langs/markdown.mjs'),
+  sql: () => import('shiki/langs/sql.mjs'),
+  yaml: () => import('shiki/langs/yaml.mjs'),
+  dockerfile: () => import('shiki/langs/dockerfile.mjs'),
 };
 
 const ALIASES: Record<string, string> = {
@@ -31,6 +34,8 @@ const ALIASES: Record<string, string> = {
   sh: 'bash',
   zsh: 'bash',
   md: 'markdown',
+  yml: 'yaml',
+  docker: 'dockerfile',
 };
 
 function getHighlighter(): Promise<HighlighterCore> {

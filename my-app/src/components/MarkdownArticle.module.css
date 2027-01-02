@@ -23,6 +23,23 @@
 .h3:focus:not(:focus-visible) {
   outline: none;
 }
+/* 連到這一節的 #：滑鼠移到小標或鍵盤聚焦時才顯示；沒有滑鼠的裝置一直淡淡地顯示 */
+.article .anchor {
+  margin-left: 8px;
+  color: var(--app-fg-muted);
+  font-weight: 400;
+  opacity: 0;
+}
+.h2:hover .anchor,
+.h3:hover .anchor,
+.article .anchor:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .article .anchor {
+    opacity: 0.5;
+  }
+}
 .h2 {
   font-size: 24px;
   font-weight: 600;
