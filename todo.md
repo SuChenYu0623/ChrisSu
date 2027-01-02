@@ -7,6 +7,7 @@
 
 - [x] 相簿原圖 200–370 KB 直接當縮圖（需要新增圖片處理依賴）。 → 新增 `vite-imagetools`，build 時產生 640px 寬的 WebP 縮圖（14–50 KB）；Lightbox 大圖仍用原圖。
 - [x] `npm audit` 有 1 則 moderate（`minimatch`，來自 typescript-eslint 的間接依賴，不進正式站）。 → `npm audit fix`，只動 `package-lock.json`。
+- [x] 手機高解析度螢幕上，640px 的縮圖在單欄版面會略軟。 → 格狀頁加 `srcset`（640 與 1280 兩種寬度），由瀏覽器依螢幕挑。
 - [ ] markdown 渲染的共用 chunk 323 kB（gzip 約 100 kB），主要是 react-markdown 與 shiki core；筆記頁與專案頁共用，進這兩種頁面才會載入。
 - [x] shiki 的 11 種語言在第一次顯示 code block 時全部載入，可改成用到才載入。 → 改成用到哪個語言才下載（`lib/shiki.ts`）。
 - [x] `react-router` 6.x 全系列有 high 等級通報（open redirect、ReDoS、SSR hydration）。 → 升到 v8（套件從 `react-router-dom` 換成 `react-router`），`npm audit` 回報 0 則。

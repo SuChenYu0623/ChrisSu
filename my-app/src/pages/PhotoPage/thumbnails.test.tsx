@@ -30,6 +30,18 @@ describe('相簿的縮圖', () => {
     expect(srcs(container)).toEqual(album.photos.map((p) => p.thumb));
   });
 
+  it('格狀頁另外提供兩種寬度，讓高解析度螢幕挑大的那張', () => {
+    const { container } = render(<MasonryGrid photos={album.photos} onPhotoClick={() => {}} />);
+    const imgs = [...container.querySelectorAll('img')];
+    expect(imgs.map((img) => img.getAttribute('srcset'))).toEqual(
+      album.photos.map((p) => p.thumbSrcSet),
+    );
+    for (const img of imgs) {
+      expect(img.getAttribute('srcset')).toMatch(/ 640w, .+ \d+w$/);
+      expect(img.getAttribute('sizes')).toBeTruthy();
+    }
+  });
+
   it('相簿封面用縮圖', () => {
     const { container } = render(
       <MemoryRouter>
