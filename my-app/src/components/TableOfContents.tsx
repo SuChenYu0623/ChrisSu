@@ -73,6 +73,9 @@ export function TableOfContents({ headings }: Props) {
 
   if (headings.length === 0) return null;
 
+  // 還沒捲動、頁面短到不能捲動、或剛換到另一篇時，沒有任何小標被標記：當成在第一節
+  const currentId = headings.some((h) => h.id === activeId) ? activeId : headings[0].id;
+
   return (
     <nav aria-label="目錄" className={styles.toc}>
       <div className={styles.tocTitle}>目錄</div>
@@ -80,12 +83,12 @@ export function TableOfContents({ headings }: Props) {
         {headings.map((h) => (
           <li
             key={h.id}
-            data-active={activeId === h.id}
+            data-active={currentId === h.id}
             className={h.level === 3 ? `${styles.item} ${styles.itemIndent}` : styles.item}
           >
             <a
               href={`#${h.id}`}
-              aria-current={activeId === h.id ? 'location' : undefined}
+              aria-current={currentId === h.id ? 'location' : undefined}
               onClick={(event) => {
                 event.preventDefault();
                 goToHeading(h.id);

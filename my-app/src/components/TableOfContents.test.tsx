@@ -60,4 +60,22 @@ describe('目錄', () => {
     expect(decodeURIComponent(location.hash)).toBe('#做法');
     expect(history.length).toBe(before);
   });
+
+  it('還沒捲動時標出第一項', () => {
+    setup();
+    expect(screen.getByRole('link', { name: '目的' }).getAttribute('aria-current')).toBe(
+      'location',
+    );
+    expect(screen.getByRole('link', { name: '做法' }).getAttribute('aria-current')).toBeNull();
+  });
+
+  it('換到另一篇時，標出新那一篇的第一項', () => {
+    const { rerender } = setup();
+    fireEvent.click(screen.getByRole('link', { name: '做法' }));
+    const other: Heading[] = [{ id: '安裝', text: '安裝', level: 2, line: 2 }];
+    rerender(<TableOfContents headings={other} />);
+    expect(screen.getByRole('link', { name: '安裝' }).getAttribute('aria-current')).toBe(
+      'location',
+    );
+  });
 });
