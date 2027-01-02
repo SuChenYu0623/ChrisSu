@@ -9,7 +9,7 @@
 - React Router 8 framework 模式：build 時把每一頁預先渲染成靜態 HTML（`ssr: false` + `prerender`），執行時不需要伺服器
 - ESLint 9（flat config）+ Prettier 3
 - Vitest（`src/lib/` 的單元測試、`src/data/` 的資料一致性測試，以及用 jsdom + Testing Library 寫的元件測試 `*.test.tsx`）
-- GitHub Actions：lint + typecheck + test + build，通過後自動部署到 `gh-pages` 分支
+- GitHub Actions：lint + typecheck + test + build，通過後自動部署到 GitHub Pages
 
 ## 開發
 
@@ -77,7 +77,7 @@ src/
 
 ## 部署
 
-push 到 `master` 後，`.github/workflows/ci.yml` 會先跑 lint、typecheck、test、build，全部通過才把 `build/client/` 部署到 `gh-pages` 分支。PR 只跑檢查、不部署。
+push 到 `master` 後，`.github/workflows/ci.yml` 會先跑 lint、typecheck、test、build，全部通過才把同一份 `build/client/` 交給 GitHub 官方的 Pages 部署（`actions/deploy-pages`）。PR 只跑檢查、不部署。
 
 - 每一頁在 build 時產生自己的 HTML（含內文、title、description、og 標籤）。有頁面漏掉時 build 會失敗。
 - 不存在的網址由 `404.html` 接手，顯示「找不到這個頁面」。
@@ -85,4 +85,4 @@ push 到 `master` 後，`.github/workflows/ci.yml` 會先跑 lint、typecheck、
 - 正式站的網域來自環境變數 `VITE_SITE_ORIGIN`，CI 會由 repo 擁有者算出來；本機沒設定時不輸出 canonical、`og:url` 與 `sitemap.xml`（見 `.env.example`）。
 - 子路徑 `/ChrisSu/` 只定義在 `site.config.ts`。
 
-> 需先確認 GitHub repo Settings → Pages 的 Source 為 `gh-pages` 分支、Actions → General → Workflow permissions 為 `Read and write`。
+> 需先確認 GitHub repo Settings → Pages 的 Source 為 `GitHub Actions`。workflow 不需要 repo 的寫入權限。
