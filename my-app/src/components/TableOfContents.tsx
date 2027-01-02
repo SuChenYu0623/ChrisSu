@@ -10,6 +10,8 @@ function goToHeading(id: string) {
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   el.focus({ preventScroll: true });
+  // 網址換成這個小標，方便複製；沿用原本的 state，router 的瀏覽紀錄才不會亂
+  history.replaceState(history.state, '', `#${id}`);
 }
 
 /** 筆記頁在內層容器捲動，專案頁在視窗捲動：找出實際在捲動的那一個 */
@@ -81,13 +83,16 @@ export function TableOfContents({ headings }: Props) {
             data-active={activeId === h.id}
             className={h.level === 3 ? `${styles.item} ${styles.itemIndent}` : styles.item}
           >
-            <button
-              type="button"
+            <a
+              href={`#${h.id}`}
               aria-current={activeId === h.id ? 'location' : undefined}
-              onClick={() => goToHeading(h.id)}
+              onClick={(event) => {
+                event.preventDefault();
+                goToHeading(h.id);
+              }}
             >
               {h.text}
-            </button>
+            </a>
           </li>
         ))}
       </ul>
