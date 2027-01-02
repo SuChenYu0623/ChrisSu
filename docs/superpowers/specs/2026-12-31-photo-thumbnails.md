@@ -29,3 +29,11 @@
 - lint、typecheck、test、build 全過
 - 元件測試：格狀頁、封面、底部那排用縮圖，大圖用原圖
 - 預先渲染的相簿 HTML 裡是 `.webp`
+
+## 後續：格狀頁加 srcset（2027-01-03）
+
+手機單欄時一張圖佔滿螢幕寬，高解析度螢幕需要超過 640px 的圖，縮圖會略軟。
+
+- `Photo` 多一個 `thumbSrcSet`，`photos.ts` 每張多一行 import：`?w=640;1280&format=webp&withoutEnlargement&as=srcset`。原圖不到 1280px 寬的不放大，清單裡寫實際寬度。
+- 只有格狀頁用 `srcset` 與 `sizes`（跟欄數斷點一致）。封面與 Lightbox 底部那排顯示尺寸小，維持 640px。
+- 代價：高解析度螢幕會改抓大的那張（41–107 KB），格狀頁在這類螢幕上約 440 KB，仍遠小於原圖的 1.4 MB；一般螢幕不變。
